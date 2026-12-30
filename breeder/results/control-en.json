@@ -1,0 +1,48 @@
+{
+  "ru": {
+    "correct": {
+      "baseline": {
+        "pilot": 5,
+        "replication": 17
+      },
+      "expert": {
+        "pilot": 5,
+        "replication": 40
+      },
+      "few_shot": {
+        "pilot": 7,
+        "replication": 38
+      },
+      "memory": {
+        "pilot": 6,
+        "replication": 28
+      }
+    },
+    "tokens": 52081,
+    "seconds": 48.41054270800669,
+    "calls": 224
+  },
+  "en": {
+    "correct": {
+      "baseline": {
+        "pilot": 3,
+        "replication": 18
+      },
+      "expert": {
+        "pilot": 5,
+        "replication": 41
+      },
+      "few_shot": {
+        "pilot": 7,
+        "replication": 41
+      },
+      "memory": {
+        "pilot": 7,
+        "replication": 30
+      }
+    },
+    "tokens": 50215,
+    "seconds": 43.807431790977716,
+    "calls": 224
+  }
+}

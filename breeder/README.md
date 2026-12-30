@@ -66,3 +66,18 @@ python3 -m breeder.series
 python3 -m breeder.analyze reports/series-01 breeder/results/series-01.json
 python3 -m breeder.plots breeder/results/series-01.json
 ```
+
+## English control prompts
+
+[Instructions](control.py) · [Verified totals](results/control-en.json)
+
+All four system messages, including the twelve translated demonstrations for Few-shot and the output constraint, are in English. The two columns for each dataset differ only in the customer message. The English messages are manual translations. Greedy decoding uses seed 42. The eight public scenarios were already examined during development. The 48 local replication scenarios cover six labels and include 18 clarification requests. Neither sample represents live customer traffic.
+
+| Prompt | Pilot RU /8 | Pilot EN /8 | Replication RU /48 | Replication EN /48 |
+| --- | ---: | ---: | ---: | ---: |
+| Baseline | 5 | 3 | 17 | 18 |
+| Expert | 5 | 5 | 40 | 41 |
+| Few-shot | 7 | 7 | 38 | 41 |
+| Procedural memory | 6 | 7 | 28 | 30 |
+
+These are static controls. A separate preliminary Russian-instruction run is excluded. The original RSI series used different instructions. Private cases and translations remain local. With those files present, run python3 -m breeder.control and python3 -m breeder.control --translated once in fresh output folders, then python3 -m breeder.control_audit to verify request hashes and scores.
