@@ -74,18 +74,30 @@ def items_minor(lines: list[Any]) -> dict[str, int]:
     return items
 
 
+# "50 000", "20,000", "1.500": one amount written with thousands separators.
+GROUPED = re.compile(r"(?<!\d)\d{1,3}(?:[ \u00a0\u202f,.]\d{3})+(?!\d)")
+
+
+def ungroup(m: re.Match[str]) -> str:
+    return re.sub(r"\D", "", m[0])
+
+
 def confirm(s: State, e: Evidence) -> None:
     updates = e.model_dump(exclude_none=True, exclude={"source_event_ids"})
+    if not updates.get("items"):
+        updates.pop("items", None)  # an empty list is "no update", like null
+    if not e.source_event_ids and updates.get("requested") is False:
+        del updates["requested"]
     if not updates:
         return
     sources = {x["id"]: x["text"] for x in s["events"] if x["kind"] == "customer"}
     if not e.source_event_ids or not set(e.source_event_ids) <= sources.keys():
         raise Invalid("bad_fact_source")
-    if e.items is not None:
+    if e.items:
         amounts = [
             int(x)
             for i in set(e.source_event_ids)
-            for x in re.findall(r"(?<!\d)\d+(?!\d)", sources[i])
+            for x in re.findall(r"(?<!\d)\d+(?!\d)", GROUPED.sub(ungroup, sources[i]))
         ]
         for line in e.items:
             if line.thb not in amounts:

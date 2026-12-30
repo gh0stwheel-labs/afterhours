@@ -3,7 +3,7 @@ import logging
 from typing import cast
 
 from .agent import session, turn
-from .contracts import Data, Invalid, digest
+from .contracts import Data, Invalid, Transient, digest
 from .db import DB, connect
 from .experiment import manifest, run_job
 from .fixture import Fixture
@@ -32,6 +32,8 @@ async def chat(db: DB, scope: Data, text: str) -> str:
         meter = Meter(db, Live(cfg) if live else Fixture(), cfg, tid, sid, True)
         try:
             result = await turn(meter, tid, version, text)
+        except Transient:
+            raise  # the dialogue stays open: the customer can repeat the message
         except Invalid:
             await db.execute("UPDATE sessions SET status='failed' WHERE id=%s", tid)
             raise

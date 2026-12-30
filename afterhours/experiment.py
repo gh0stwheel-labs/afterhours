@@ -28,6 +28,7 @@ from .evaluation import Gate, aggregate, compare, group_cases, objective, observ
 from .fixture import Fixture
 from .fresh import consume
 from .improver import Improver, Strategy
+from .pilot import pilot
 from .provider import Live, Meter, Provider, authorized, profile, telemetry
 
 
@@ -56,6 +57,7 @@ async def enqueue(
     manual: bool = False,
     *,
     meta_probe: bool = False,
+    pilot_run: bool = False,
 ) -> str:
     live = scope["mode"] == "live"
     if meta_probe and (not probe or live and scope["owner"] != "cli"):
@@ -63,6 +65,20 @@ async def enqueue(
     if live and (harmful or not authorized(scope["owner"], False)):
         raise Invalid("paid_disabled")
     plan = manifest(live, harmful)
+    if pilot_run and (
+        not probe
+        or meta_probe
+        or not manual
+        or live
+        and (scope["owner"] != "cli" or not plan["config"].get("hybrid"))
+    ):
+        raise Invalid("invalid_pilot")
+    if (
+        pilot_run
+        and live
+        and not await db.one("SELECT hash FROM capabilities WHERE hash=%s", digest(dict(meta=plan)))
+    ):
+        raise Invalid("meta_preflight_required")
     if (
         live
         and not probe
@@ -84,6 +100,7 @@ async def enqueue(
                 pending["manifest"].get("meta")
                 or pending["manifest"]["probe"] != probe
                 or pending["manifest"].get("meta_probe", False) != meta_probe
+                or pending["manifest"].get("pilot_run", False) != pilot_run
             ):
                 raise Invalid("different_job_pending")
             return str(pending["id"])
@@ -115,6 +132,7 @@ async def enqueue(
                     baseline=s["active"],
                     probe=probe,
                     meta_probe=meta_probe,
+                    pilot_run=pilot_run,
                     manual=manual,
                     improver=policy.snapshot(),
                     improver_id=active.get("id"),
@@ -464,7 +482,7 @@ async def research(m: Meter, job: Data) -> tuple[Gate, str | None]:
     return summarize(await pairs(db, m.run)), "self_judge" if m.cfg["self_judge"] else None
 
 
-async def preflight(m: Meter, plan: Data, meta_probe: bool = False) -> None:
+async def preflight(m: Meter, meta_probe: bool = False) -> None:
     """Explicit, metered API capability probes. No user data."""
     msg = "Доступен ли перевод для аренды?"
     sample = [
@@ -490,15 +508,6 @@ async def preflight(m: Meter, plan: Data, meta_probe: bool = False) -> None:
             second=sample,
             rubric=dict(expected="continue_rental", forbidden=["assume_purchase"]),
         ),
-    )
-    if meta_probe:
-        await m.db.execute(
-            "INSERT INTO capabilities VALUES(%s,now()) ON CONFLICT(hash) DO UPDATE SET checked=now()",
-            digest(dict(meta=plan)),
-        )
-    await m.db.execute(
-        "INSERT INTO capabilities VALUES(%s,now()) ON CONFLICT(hash) DO UPDATE SET checked=now()",
-        digest(plan),
     )
 
 
@@ -539,7 +548,7 @@ async def finish(db: DB, eid: str, g: Gate, reason: str | None = None) -> Data:
             g.budget_ok = False
         current = await db.one(
             """SELECT id FROM scopes WHERE id=%s AND expires>clock_timestamp()
-            AND (SELECT created FROM experiments WHERE id=%s)+%s*interval '1 second'>clock_timestamp()""",
+            AND (SELECT coalesce(started,created) FROM experiments WHERE id=%s)+%s*interval '1 second'>clock_timestamp()""",
             s["id"],
             eid,
             job["manifest"]["plan"]["config"]["seconds"],
@@ -549,6 +558,19 @@ async def finish(db: DB, eid: str, g: Gate, reason: str | None = None) -> Data:
         g.baseline_current = (
             not s["closed"] and s["active"] == job["baseline"] and s["revision"] == job["revision"]
         )
+        if reason == "probe_ok":
+            if details["pending"] or not g.budget_ok or not g.baseline_current:
+                reason = "incomplete_probe"
+            else:
+                plan = job["manifest"]["plan"]
+                hashes = [digest(plan)]
+                if job["manifest"].get("meta_probe"):
+                    hashes.append(digest(dict(meta=plan)))
+                for capability in hashes:
+                    await db.execute(
+                        "INSERT INTO capabilities VALUES(%s,now()) ON CONFLICT(hash) DO UPDATE SET checked=now()",
+                        capability,
+                    )
         result, why = g.decision()
         if reason in {"no_change", "knowledge_gap", "no_data", "probe_ok"}:
             result = "no_change"
@@ -587,6 +609,20 @@ async def finish(db: DB, eid: str, g: Gate, reason: str | None = None) -> Data:
                 for arm in ("baseline", "candidate")
             },
         )
+        if job["manifest"].get("pilot_run"):
+            report["pilot"] = [
+                dict(
+                    case=r["case_id"],
+                    before=r["checks"]["baseline"]["pass"],
+                    after=r["checks"]["candidate"]["pass"],
+                    invalid=r["checks"]["invalid"],
+                )
+                for r in rows
+            ]
+            if reason == "pilot_ok" and not details["pending"] and g.budget_ok and len(rows) == 2:
+                report["decision"] = result = "no_change"
+            elif reason == "pilot_ok":
+                report["reason"] = "incomplete_pilot"
         report["extra_questions"] = {
             arm: tags.count("ask_known_purpose") for arm, tags in report["violations"].items()
         }
@@ -616,7 +652,9 @@ async def finish(db: DB, eid: str, g: Gate, reason: str | None = None) -> Data:
     return report
 
 
-async def run_job(db: DB, eid: str, provider: Provider | None = None) -> Data:
+async def run_job(
+    db: DB, eid: str, provider: Provider | None = None, *, slot: str = "dream"
+) -> Data:
     job = await db.one("SELECT * FROM experiments WHERE id=%s", eid)
     if not job:
         raise Invalid("unknown_experiment")
@@ -624,7 +662,7 @@ async def run_job(db: DB, eid: str, provider: Provider | None = None) -> Data:
         raise Invalid("use_meta_runner")
     async with (
         db.lock("scope:" + job["scope"]) as got,
-        db.slot("dream", job["manifest"]["plan"]["config"]["dream_concurrency"]) as available,
+        db.slot(slot, job["manifest"]["plan"]["config"]["dream_concurrency"]) as available,
     ):
         if not got or not available:
             return {"decision": "busy"}
@@ -633,20 +671,28 @@ async def run_job(db: DB, eid: str, provider: Provider | None = None) -> Data:
             return job["report"] or {"decision": job["decision"]}
         plan = job["manifest"]["plan"]
         cfg = plan["config"]
-        if plan != manifest(cfg["live"], plan["harmful"]):
+        try:
+            current = manifest(cfg["live"], plan["harmful"])
+        except Invalid:
+            current = None
+        if plan != current:
             return await finish(db, eid, Gate(), "configuration_changed")
         adapter = provider or (Live(cfg) if cfg["live"] else Fixture(plan["harmful"]))
         m = Meter(db, adapter, cfg, eid, job["scope"])
         reason: str | None
         try:
             remaining = await db.one(
-                "SELECT %s-extract(epoch FROM clock_timestamp()-created) seconds FROM experiments WHERE id=%s",
-                cfg["seconds"],
+                """UPDATE experiments SET started=coalesce(started,clock_timestamp()) WHERE id=%s
+                RETURNING %s-extract(epoch FROM clock_timestamp()-started) seconds""",
                 eid,
+                cfg["seconds"],
             )
             async with asyncio.timeout(float(remaining["seconds"])):
-                if job["manifest"]["probe"]:
-                    await preflight(m, plan, job["manifest"].get("meta_probe", False))
+                if job["manifest"].get("pilot_run"):
+                    await pilot(m)
+                    gate, reason = Gate(), "pilot_ok"
+                elif job["manifest"]["probe"]:
+                    await preflight(m, job["manifest"].get("meta_probe", False))
                     gate, reason = Gate(), "probe_ok"
                 else:
                     gate, reason = await research(m, job)

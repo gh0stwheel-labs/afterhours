@@ -2,12 +2,13 @@
 
 from __future__ import annotations
 
+import asyncio
 from typing import cast
 
 from psycopg.types.json import Jsonb as J
 
 from .contracts import Case, Data, Invalid, Proposal, corpus, digest, uid
-from .db import DB
+from .db import DB, connect
 from .evaluation import aggregate, compare, verify_splits
 from .experiment import candidate, diagnose, phase, trajectory, unpack
 from .fresh import seal
@@ -262,6 +263,34 @@ class Benchmark:
         return outcome
 
     async def transfer(self, arm: str, outcome: Data) -> list[bool]:
+        # Overlap GPT scoring with the next independent local trajectory.
+        # Keep both judging orders within a pair serial and join before advancing.
+        m = self.m
+        if m.cfg.get("hybrid") and m.cfg["concurrency"] >= 2:
+            scores = []
+            async with connect() as db:
+                other = Benchmark(
+                    MetaMeter(db, m.provider, m.cfg, m.run, m.sid),
+                    self.job,
+                    self.selection,
+                    self.holdout,
+                )
+                other.reference = self.reference
+                for i in range(0, len(self.holdout), 2):
+                    results = await asyncio.gather(
+                        *(
+                            worker.check(arm, "holdout", case, outcome["deployed"])
+                            for worker, case in zip(
+                                (self, other), self.holdout[i : i + 2], strict=False
+                            )
+                        ),
+                        return_exceptions=True,
+                    )
+                    for result in results:
+                        if isinstance(result, BaseException):
+                            raise result
+                        scores.append(result["checks"]["candidate"]["pass"])
+            return scores
         return [
             (await self.check(arm, "holdout", c, outcome["deployed"]))["checks"]["candidate"][
                 "pass"

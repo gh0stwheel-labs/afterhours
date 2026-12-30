@@ -60,15 +60,21 @@ class ProbeProjection(Projection):
         return super().respond(role, p)
 
 
-async def meta_forecast(db: DB, rounds: int) -> Data:
-    if rounds < 1:
-        raise Invalid("invalid_horizon")
-    cfg = profile(True, require_key=False)
+async def probe_forecast(db: DB, cfg: Data) -> Data:
     probe = ProbeProjection(cfg, False)
     eid = await enqueue(db, await db.scope(uid()), probe=True, manual=True, meta_probe=True)
     if (await run_job(db, eid, probe)).get("reason") != "probe_ok":
         raise Invalid("projection_probe_incomplete")
     setup = sum((price(cfg, cfg["models"][role], i, o) for role, i, o in probe.samples), Decimal(0))
+    return dict(calls=len(probe.samples), estimated_usd=str(setup))
+
+
+async def meta_forecast(db: DB, rounds: int) -> Data:
+    if rounds < 1:
+        raise Invalid("invalid_horizon")
+    cfg = profile(True, require_key=False)
+    probe_costs = await probe_forecast(db, cfg)
+    setup = Decimal(probe_costs["estimated_usd"])
     scenarios: Data = {}
     for scenario in ("neutral", "repair", "distinct"):
         repair = scenario == "repair"
@@ -119,6 +125,8 @@ async def meta_forecast(db: DB, rounds: int) -> Data:
                         for arm in ("fixed", "adaptive", "meta_overhead")
                     },
                     calls=len(calls),
+                    judge_calls=sum(role == "judge" for role, _, _ in adapter.samples),
+                    local_calls=sum(adapter.live.local(role) for role, _, _ in adapter.samples),
                     inputs=inputs,
                     outputs=outputs,
                     **{k: str(v) for k, v in costs.items()},
@@ -137,7 +145,7 @@ async def meta_forecast(db: DB, rounds: int) -> Data:
         )
     return dict(
         source="Estimates from scripted request shapes and uncached rates. No paid usage. One preflight itemized separately. Incomplete scenarios price only attempted calls.",
-        preflight=dict(calls=len(probe.samples), estimated_usd=str(setup)),
+        preflight=probe_costs,
         scenarios=scenarios,
         rounds=rounds,
         required_fresh_groups=16 * rounds,

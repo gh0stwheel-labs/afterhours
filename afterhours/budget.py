@@ -29,13 +29,17 @@ class Forecast(Fixture):
         return body, {}
 
 
-async def forecast(db: DB) -> Data:
+async def forecast(db: DB, *, pilot_run: bool = False) -> Data:
     cfg = profile(True, require_key=False)
     provider = Forecast(cfg)
     scope = await db.scope(uid())
-    job = await enqueue(db, scope, manual=True)
-    report = await run_job(db, job, provider)
-    if report.get("decision") != "promote":
+    job = await enqueue(db, scope, manual=True, probe=pilot_run, pilot_run=pilot_run)
+    report = await run_job(db, job, provider, slot="forecast")
+    if report.get("decision") == "busy":
+        await db.execute("DELETE FROM scopes WHERE id=%s", scope["id"])
+        raise Invalid("busy")
+    expected = ("reason", "pilot_ok") if pilot_run else ("decision", "promote")
+    if report.get(expected[0]) != expected[1]:
         raise Invalid("forecast_incomplete")
     total = Decimal(0)
     scenario = Decimal(0)

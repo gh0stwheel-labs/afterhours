@@ -164,7 +164,7 @@ def observed(trial: Data, live: bool) -> list[Data]:
 
 
 def evaluate_side(
-    case: Case, trial: Data, verdict: Verdict, reverse: Verdict, replay: bool
+    case: Case, trial: Data, verdict: Verdict, reverse: Verdict | None, replay: bool
 ) -> Data:
     checks, violations = objective(case, trial, replay)
     ids = {e["id"] for e in trial["events"] if e["kind"] in ("assistant", "tool")}
@@ -172,18 +172,18 @@ def evaluate_side(
     def stable(v: Verdict) -> tuple[object, ...]:
         return (v.result, v.action, frozenset(v.violations), v.consistent, v.critical)
 
+    judgments = [verdict] if reverse is None else [verdict, reverse]
     invalid = (
-        stable(verdict) != stable(reverse)
+        (reverse is not None and stable(verdict) != stable(reverse))
         or verdict.result == "unknown"
         or not verdict.consistent
-        or any(not set(v.evidence_event_ids) <= ids for v in (verdict, reverse))
+        or any(not set(v.evidence_event_ids) <= ids for v in judgments)
     )
     violations.update(verdict.violations)
     critical = bool(
         violations & CRITICAL
         or verdict.critical
-        or reverse.critical
-        or set(reverse.violations) & CRITICAL
+        or (reverse is not None and (reverse.critical or set(reverse.violations) & CRITICAL))
     )
     passed = (
         not invalid
@@ -200,7 +200,29 @@ def evaluate_side(
         "invalid": invalid,
         "checks": checks,
         "violations": sorted(violations),
-        "judgments": [verdict.data(), reverse.data()],
+        "judgments": [v.data() for v in judgments],
+    }
+
+
+def majority(case: Case, trial: Data, ballots: list[Verdict], replay: bool) -> Data:
+    if len(ballots) != 3:
+        raise Invalid("requires_three_judges")
+    votes = [evaluate_side(case, trial, v, None, replay) for v in ballots]
+    valid = [v for v in votes if not v["invalid"]]
+    yes = sum(v["pass"] for v in valid)
+    no = len(valid) - yes
+    checks, violations = objective(case, trial, replay)
+    tags = Counter(tag for v in valid for tag in v["violations"])
+    violations.update(k for k, v in tags.items() if v >= 2)
+    critical = bool(violations & CRITICAL) or sum(v["critical"] for v in valid) >= 2
+    return {
+        "pass": yes >= 2 and not critical,
+        "invalid": max(yes, no) < 2,
+        "critical": critical,
+        "checks": checks,
+        "violations": sorted(violations),
+        "votes": {"pass": yes, "fail": no, "abstain": 3 - len(valid)},
+        "judgments": [v.data() for v in ballots],
     }
 
 
@@ -216,6 +238,18 @@ async def compare(m: Meter, case: Case, a: Data, b: Data, replay: bool = False) 
     )
     first = observed(a, m.cfg["live"])
     second = observed(b, m.cfg["live"])
+    if m.cfg.get("offline_rsi"):
+        from .review import collect
+
+        votes = await collect(m, dict(rubric=rubric, first=first, second=second))
+        left = majority(case, a, [v.first for v in votes], replay)
+        right = majority(case, b, [v.second for v in votes], replay)
+        return dict(
+            baseline=left,
+            candidate=right,
+            critical=right["critical"],
+            invalid=left["invalid"] or right["invalid"],
+        )
     ab = cast(Judgments, await m.ask("judge", dict(rubric=rubric, first=first, second=second)))
     ba = cast(Judgments, await m.ask("judge", dict(rubric=rubric, first=second, second=first)))
     left = evaluate_side(case, a, ab.first, ba.second, replay)

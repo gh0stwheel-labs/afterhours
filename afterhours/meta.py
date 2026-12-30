@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import asyncio
+import os
 
 from psycopg.types.json import Jsonb as J
 
@@ -13,7 +14,7 @@ from .improver import Strategy
 from .meta_benchmark import Benchmark, panels
 from .meta_fixture import MetaFixture
 from .meta_metrics import MetaMeter, ledger, statistics
-from .provider import Live, Provider, authorized, telemetry
+from .provider import Live, Provider, authorized, round_access, telemetry
 
 
 async def version(db: DB, sid: str, vid: str) -> Strategy:
@@ -26,12 +27,24 @@ async def version(db: DB, sid: str, vid: str) -> Strategy:
 async def prepare(db: DB, scope: Data, repair: bool = False) -> str:
     sid = scope["id"]
     live = scope["mode"] == "live"
-    if live and (repair or scope["owner"] != "cli" or not authorized("cli", False)):
+    if (
+        live
+        and os.getenv("OFFLINE_RSI") != "1"
+        and (repair or scope["owner"] != "cli" or not authorized("cli", False))
+    ):
         raise Invalid("paid_disabled")
     plan = manifest(live)
+    cfg = plan["config"]
+    owner = cfg.get("local_owner", "cli")
+    if live and (repair or scope["owner"] != owner or not round_access(owner, cfg)):
+        raise Invalid("paid_disabled")
     if plan["config"]["self_judge"]:
         raise Invalid("independent_judge_required")
-    if live and not await db.one(
+    if cfg.get("offline_rsi"):
+        from . import qwen
+
+        await asyncio.to_thread(qwen.available)
+    elif live and not await db.one(
         "SELECT hash FROM capabilities WHERE hash=%s", digest(dict(meta=plan))
     ):
         raise Invalid("meta_preflight_required")
@@ -194,7 +207,8 @@ async def run_round(db: DB, eid: str, provider: Provider | None = None) -> Data:
     snap = job["manifest"]
     plan = snap["plan"]
     cfg = plan["config"]
-    if cfg["live"] and (provider is not None or not authorized("cli", False)):
+    owner = cfg.get("local_owner", "cli")
+    if cfg["live"] and (provider is not None or not round_access(owner, cfg)):
         raise Invalid("paid_disabled")
     async with (
         db.lock("scope:" + job["scope"]) as got,

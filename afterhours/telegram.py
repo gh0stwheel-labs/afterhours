@@ -8,7 +8,7 @@ from aiogram.exceptions import TelegramAPIError
 from aiogram.types import KeyboardButton, Message, ReplyKeyboardMarkup, Update
 
 from .budget import forecast
-from .contracts import Invalid, digest
+from .contracts import Invalid, Transient, digest
 from .db import DB, connect
 from .experiment import enqueue, manifest
 from .fixture import DEPOSIT
@@ -188,9 +188,8 @@ async def handle(message: Message, event_update: Update) -> None:
                 if not confirm:
                     raise Invalid("confirm_first")
                 eid = await enqueue(db, s)
-                status = await message.answer(
-                    f"{NOTICE}\n{label}\nЗапуск принят.", reply_markup=keyboard(HOME)
-                )
+                # Bot API edits only messages without a reply keyboard; monitor() edits this one.
+                status = await message.answer(f"{NOTICE}\n{label}\nЗапуск принят.")
                 await monitor(status, s["id"], eid, label)
                 return
             else:
@@ -205,6 +204,8 @@ async def handle(message: Message, event_update: Update) -> None:
             "busy": "Дождитесь предыдущего ответа.",
             "budget_limit": "Достигнут лимит расходов.",
         }.get(str(exc), "Не удалось выполнить запрос. Проверьте /report или начните /chat.")
+        if isinstance(exc, Transient):
+            msg = "Временный сбой. Повторите сообщение."
         await message.answer(NOTICE + "\n" + msg, reply_markup=keyboard(HOME))
     except Exception:
         await message.answer(NOTICE + "\nСервис временно недоступен.")

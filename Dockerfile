@@ -9,6 +9,7 @@ RUN python -c "import tiktoken; tiktoken.get_encoding('o200k_base')"
 COPY afterhours afterhours
 COPY migrations migrations
 COPY tests tests
+COPY scripts/curves.py scripts/curves.py
 COPY knowledge knowledge
 COPY prompts prompts
 COPY Afterhours-Agent-Kit/*.json* Afterhours-Agent-Kit/

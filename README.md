@@ -10,6 +10,7 @@ A Russian-language support agent that can edit its procedural memory and the str
 | --- | --- |
 | Review the two scripted outcomes immediately | [Results](docs/meta-results.md) or open [the interactive demo](docs/meta-demo.html) locally |
 | Run four real local generations without an API key | [Qwen paired probe](docs/qwen.md) |
+| Test local Qwen with a separate GPT Judge | [Hybrid pilot and RSI](docs/qwen.md#hybrid-pilot-and-rsi) |
 | Follow one self-edit through validation | [Improver](afterhours/improver.py) → [paired benchmark](afterhours/meta_benchmark.py) → [version activation](afterhours/meta.py) |
 | Inspect the immutable decision criteria | [Evaluator](afterhours/evaluation.py) and [tests](tests/test_meta.py) |
 

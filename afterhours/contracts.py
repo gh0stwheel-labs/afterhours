@@ -268,3 +268,7 @@ class Invalid(Exception):
 
 class Exhausted(Invalid):
     pass
+
+
+class Transient(Invalid):
+    """Provider or capacity hiccup. The same request may succeed if repeated."""

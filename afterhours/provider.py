@@ -16,6 +16,7 @@ from openai import APIError, AsyncOpenAI, pydantic_function_tool
 from psycopg.types.json import Jsonb
 from pydantic import ValidationError, create_model
 
+from . import qwen
 from .contracts import (
     PROMPTS,
     TOOLS,
@@ -31,6 +32,7 @@ from .contracts import (
     Proposal,
     Reply,
     Role,
+    Transient,
     digest,
     uid,
 )
@@ -74,6 +76,21 @@ def authorized(identity: str, chat: bool) -> bool:
     )
 
 
+def round_access(identity: str, cfg: Data, chat: bool = False) -> bool:
+    if cfg.get("offline_rsi"):
+        return bool(
+            not chat
+            and identity == cfg.get("local_owner")
+            and cfg.get("hybrid")
+            and os.getenv("OFFLINE_RSI") == "1"
+            and os.getenv("QWEN_SESSION")
+            and not any(
+                os.getenv(k) for k in ("OPENAI_API_KEY", "JUDGE_API_KEY", "LANGFUSE_SECRET_KEY")
+            )
+        )
+    return authorized(identity, chat)
+
+
 def profile(live: bool, require_key: bool = True) -> Data:
     cfg: Data = {
         "calls": positive("CYCLE_CALLS") if os.getenv("CYCLE_CALLS") else 300,
@@ -94,6 +111,32 @@ def profile(live: bool, require_key: bool = True) -> Data:
     }
     base = os.getenv("OPENAI_BASE_URL", "")
     judge = os.getenv("JUDGE_BASE_URL") or base
+    hybrid = os.getenv("AFTERHOURS_HYBRID") == "1"
+    if hybrid:
+        local_model = os.environ.get("QWEN_MODEL", qwen.MODEL)
+        if (
+            local_model != qwen.MODEL
+            or judge != base
+            or base != "https://api.openai.com/v1"
+            or os.getenv("API_STYLE") != "responses"
+            or models["judge"] == local_model
+        ):
+            raise Invalid("invalid_hybrid_profile")
+        for role in ROLES:
+            if role != "judge":
+                models[role] = local_model
+        cfg.update(
+            hybrid=True,
+            weights=qwen.WEIGHTS,
+            local_build=os.getenv("QWEN_BUILD", "unknown"),
+            local_seed=int(os.getenv("QWEN_SEED", "42")),
+        )
+    if os.getenv("OFFLINE_RSI") == "1":
+        cfg["offline_rsi"] = True
+        cfg["local_owner"] = "cli-rsi-" + os.environ.get("RSI_STUDY", "default")
+        if not round_access(cfg["local_owner"], cfg) or models["judge"] != "gpt-6.1-terra":
+            raise Invalid("invalid_offline_profile")
+        require_key = False
     if (
         not all(models.values())
         or require_key
@@ -113,6 +156,8 @@ def profile(live: bool, require_key: bool = True) -> Data:
         ):
             raise Invalid("invalid_endpoint")
     prices = json.loads(os.getenv("MODEL_PRICES") or "{}", parse_float=str)
+    if hybrid:
+        prices[qwen.MODEL] = dict(input="0", output="0", cached="0")
     for m in models.values():
         for field in [
             "input",
@@ -137,6 +182,10 @@ def profile(live: bool, require_key: bool = True) -> Data:
         raise Invalid("invalid_api_profile")
     for name in ("CONTEXT_TOKENS", "OUTPUT_TOKENS", "CHAT_TOKENS", "CYCLE_TOKENS"):
         cfg[name] = positive(name)
+    if hybrid:
+        if cfg["cost_source"] != "tariff" or cfg["CONTEXT_TOKENS"] > 32768:
+            raise Invalid("invalid_hybrid_limits")
+        cfg["local_output"] = min(positive("QWEN_OUTPUT_TOKENS"), cfg["OUTPUT_TOKENS"])
     for name in ("CHAT_USD", "CYCLE_USD", "DAILY_USD"):
         value = Decimal(os.getenv(name) or "0")
         if not value.is_finite() or value <= 0:
@@ -171,16 +220,30 @@ def estimate_tokens(obj: object) -> int:
 class Live:
     def __init__(self, cfg: Data):
         self.cfg = cfg
+        self.review_lock = asyncio.Lock()
+        self.local_slot = asyncio.Lock()
 
     def client(self, role: Role) -> AsyncOpenAI:
+        if self.cfg.get("offline_rsi"):
+            raise Invalid("offline_only")
+        if self.local(role):
+            raise Invalid("cloud_fallback_forbidden")
         judge = role in {"judge", "analyze"}
         url = (os.getenv("JUDGE_BASE_URL") if judge else None) or os.environ["OPENAI_BASE_URL"]
         key = (os.getenv("JUDGE_API_KEY") if judge else None) or os.environ["OPENAI_API_KEY"]
         return AsyncOpenAI(base_url=url, api_key=key, max_retries=0, timeout=45)
 
+    def local(self, role: Role) -> bool:
+        return bool(self.cfg.get("hybrid") and role != "judge")
+
     async def availability(self) -> list[str]:
         checked: set[tuple[str, str]] = set()
+        if self.cfg.get("hybrid"):
+            await asyncio.to_thread(qwen.available)
+            checked.add(("local", qwen.MODEL))
         for role in ROLES:
+            if self.local(role):
+                continue
             model = self.cfg["models"][role]
             identity = (self.cfg["endpoints"][int(role in ("judge", "analyze"))], model)
             if identity in checked:
@@ -201,7 +264,7 @@ class Live:
             "parameters"
         ]
         instruction = system_prompt(role, payload, PROMPTS[role])
-        if self.cfg["api_style"] == "responses":
+        if not self.local(role) and self.cfg["api_style"] == "responses":
             request: Data = dict(
                 model=self.cfg["models"][role],
                 instructions=instruction,
@@ -244,10 +307,20 @@ class Live:
                     "type": "function",
                     "function": {"name": "get_payment_options"},
                 }
-        return strict_schema(params)
+        params = strict_schema(params)
+        if self.local(role):
+            params.update(
+                max_completion_tokens=self.cfg["local_output"],
+                temperature=0,
+                seed=self.cfg["local_seed"],
+            )
+            return qwen.adapt(params, role, payload)
+        return params
 
     async def inputs(self, role: Role, payload: Data) -> int:
         params = self.params(role, payload)
+        if self.local(role):
+            return await asyncio.to_thread(qwen.inputs, params)
         if self.cfg["api_style"] == "responses":
             async with self.client(role) as client:
                 count = await client.responses.input_tokens.count(**params)
@@ -258,6 +331,11 @@ class Live:
 
     async def request(self, role: Role, payload: Data) -> tuple[Data, Data]:
         params = self.params(role, payload)
+        if self.local(role):
+            # llama.cpp runs one slot. A queued call must not spend its socket
+            # timeout waiting for the preceding generation to leave that slot.
+            async with self.local_slot:
+                return await asyncio.to_thread(qwen.request, params)
         async with self.client(role) as client:
             if self.cfg["api_style"] == "responses":
                 response = await client.responses.create(
@@ -346,14 +424,18 @@ def decode(role: Role, body: Data, *, target_self: bool = False) -> Contract:
         schema = SelfEdit
     result = schema.model_validate(body)
     if isinstance(result, Reply):
-        result.text = clean(result.text)
+        try:
+            result.text = clean(result.text)
+        except Invalid:
+            raise ValueError("unsafe_output") from None
     if isinstance(result, Analysis):
         for failure in result.failures:
             failure.hypothesis = clean(failure.hypothesis)
             failure.expected_behavior = clean(failure.expected_behavior)
     if isinstance(result, (Proposal, SelfEdit)):
         for key in ("rationale", "expected_effect", "counterexample"):
-            val = getattr(result, key)
+            val = getattr(result, key).strip()
+            setattr(result, key, val)
             if val and clean(val) != val:
                 raise Invalid("private_proposal")
     return result
@@ -380,11 +462,19 @@ class Meter:
         live = cfg["live"]
         model = cfg["models"][role]
         inputs = (input_size * (100 + cfg["margin"]) + 99) // 100 if live else 0
-        tokens = inputs + cfg["OUTPUT_TOKENS"] if live else 0
+        output = (
+            cfg["local_output"]
+            if cfg.get("hybrid") and role != "judge"
+            else cfg.get("OUTPUT_TOKENS", 0)
+        )
+        tokens = inputs + output if live else 0
         if live and tokens > cfg["CONTEXT_TOKENS"]:
             raise Exhausted("context_limit")
-        usd = price(cfg, model, inputs, cfg["OUTPUT_TOKENS"]) if live else Decimal(0)
-        if live and "write" in cfg["prices"][model]:
+        annotation = cfg.get("offline_rsi") and role == "judge"
+        if annotation:
+            tokens = 0  # External reviews count as calls. Codex token usage is unavailable.
+        usd = price(cfg, model, inputs, output) if live and not annotation else Decimal(0)
+        if live and not annotation and "write" in cfg["prices"][model]:
             usd = max(usd, price(cfg, model, inputs, cfg["OUTPUT_TOKENS"], writes=inputs))
         run_kind = "CHAT" if self.chat else "CYCLE"
         async with self.db.conn.transaction():
@@ -395,11 +485,11 @@ class Meter:
             )
             if not scope or live != (scope["mode"] == "live"):
                 raise Invalid("inactive_scope")
-            if live and not authorized(scope["owner"], self.chat):
+            if live and not round_access(scope["owner"], cfg, self.chat):
                 raise Invalid("paid_disabled")
             if not self.chat and not await self.db.one(
                 """SELECT id FROM experiments WHERE id=%s AND scope=%s
-                AND decision IS NULL AND created + %s*interval '1 second'>clock_timestamp()""",
+                AND decision IS NULL AND coalesce(started,created) + %s*interval '1 second'>clock_timestamp()""",
                 self.run,
                 self.sid,
                 cfg["seconds"],
@@ -452,13 +542,13 @@ class Meter:
                     )
                     if (
                         not scope
-                        or not authorized(scope["owner"], self.chat)
+                        or not round_access(scope["owner"], self.cfg, self.chat)
                         or not isinstance(self.provider, Live)
                     ):
                         raise Invalid("paid_disabled")
                     async with self.db.slot("llm", self.cfg["concurrency"]) as acquired:
                         if not acquired:
-                            raise Exhausted("concurrency_limit")
+                            raise Transient("concurrency_limit")
                         size = await self.provider.inputs(role, payload)
                         cid = await self.reserve(role, size)
                         start = time.monotonic_ns()
@@ -468,7 +558,9 @@ class Meter:
                     start = time.monotonic_ns()
                     body, usage = await self.provider.request(role, payload)
             except (APIError, TimeoutError, OSError) as exc:
-                raise Invalid(type(exc).__name__) from None
+                status = getattr(exc, "status_code", None)
+                rejected = isinstance(status, int) and status < 500 and status not in (408, 429)
+                raise (Invalid if rejected else Transient)(type(exc).__name__) from None
             elapsed = time.monotonic_ns() - start
             tokens, cost = 0, Decimal(0)
             if self.cfg["live"]:
@@ -481,7 +573,13 @@ class Meter:
                     if (
                         not 0 <= cached <= cached + written <= inp
                         or inp + out > self.cfg["CONTEXT_TOKENS"]
-                        or not 0 <= out <= self.cfg["OUTPUT_TOKENS"]
+                        or not 0
+                        <= out
+                        <= (
+                            self.cfg["local_output"]
+                            if self.cfg.get("hybrid") and role != "judge"
+                            else self.cfg["OUTPUT_TOKENS"]
+                        )
                         or inp + out != usage["total_tokens"]
                     ):
                         raise Invalid("usage_contract")

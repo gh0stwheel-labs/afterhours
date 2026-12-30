@@ -447,3 +447,17 @@ async def test_matched_caps_are_atomic(paid, monkeypatch, limit, value, stage):
         assert not await db.one("SELECT id FROM calls WHERE run=%s", eid)
         assert not calls
         await db.execute("UPDATE experiments SET decision='cancelled' WHERE id=%s", eid)
+
+
+async def test_forecast_ignores_running_experiments(paid):
+    from afterhours.budget import forecast
+
+    pending = "SELECT count(*) n FROM experiments WHERE decision IS NULL"
+    async with connect() as db, connect() as other:
+        before = (await db.one(pending))["n"]
+        async with other.slot("dream", 1) as running:
+            assert running and (await forecast(db))["calls"]
+        async with other.slot("forecast", 1) as taken:
+            with pytest.raises(Invalid, match="busy"):
+                assert taken and await forecast(db)
+        assert (await db.one(pending))["n"] == before

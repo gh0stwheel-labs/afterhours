@@ -15,7 +15,8 @@ from .experiment import enqueue, inspect, run_job
 from .fresh import generate, seal
 from .meta import prepare, rollback_improver, run_round, study_report
 from .meta_benchmark import seal_pair
-from .meta_cost import meta_forecast
+from .meta_cost import meta_forecast, probe_forecast
+from .pilot import local_check
 from .privacy import NOTICE
 from .provider import Live, authorized, profile
 from .service import worker
@@ -42,6 +43,13 @@ async def export(db: DB, eid: str, sid: str, kind: str | None = None) -> None:
 
 async def main(args: argparse.Namespace) -> None:
     print(NOTICE, flush=True)
+    if args.command == "local-check":
+        report = await local_check()
+        (ROOT / "reports" / "local-check.json").write_text(
+            json.dumps(report, ensure_ascii=False, indent=2)
+        )
+        emit(report)
+        return
     if args.command == "worker":
         await worker()
         return
@@ -56,8 +64,11 @@ async def main(args: argparse.Namespace) -> None:
                 print(await seal_pair(db, generate(args.selection), generate(args.holdout)))
             case "meta-budget":
                 costs = await meta_forecast(db, args.rounds)
+                if profile(True, require_key=False).get("hybrid"):
+                    costs["pilot"] = await forecast(db, pilot_run=True)
                 emit(costs)
-                (ROOT / "reports" / "meta-budget.json").write_text(json.dumps(costs, indent=2))
+                filename = "hybrid-budget.json" if "pilot" in costs else "meta-budget.json"
+                (ROOT / "reports" / filename).write_text(json.dumps(costs, indent=2))
             case "meta-rollback":
                 await rollback_improver(db, args.scope, args.version)
                 print("Active Improver", args.version)
@@ -149,15 +160,26 @@ async def main(args: argparse.Namespace) -> None:
                     if result["decision"] == "busy":
                         raise Invalid("worker_claimed_job")
                     await export(db, eid, scope["id"], "harmful" if harmful else "helpful")
-            case "preflight" | "experiment":
+            case "preflight" | "experiment" | "pilot":
                 if not authorized("cli", False):
                     raise Invalid("paid_disabled")
                 meta_probe = args.command == "preflight" and args.meta
-                emit(await meta_forecast(db, 1) if meta_probe else await forecast(db))
+                if args.command == "pilot" and not profile(True).get("hybrid"):
+                    raise Invalid("local_launcher_required")
+                emit(
+                    await probe_forecast(db, profile(True))
+                    if meta_probe
+                    else await forecast(db, pilot_run=args.command == "pilot")
+                )
                 emit(await Live(profile(True)).availability())
                 scope = await db.scope("cli", "live")
                 eid = await enqueue(
-                    db, scope, probe=args.command == "preflight", manual=True, meta_probe=meta_probe
+                    db,
+                    scope,
+                    probe=args.command != "experiment",
+                    manual=True,
+                    meta_probe=meta_probe,
+                    pilot_run=args.command == "pilot",
                 )
                 print("Experiment", eid, flush=True)
                 result = await run_job(db, eid)
@@ -166,6 +188,8 @@ async def main(args: argparse.Namespace) -> None:
                 await export(db, eid, scope["id"])
                 if args.command == "preflight" and result.get("reason") != "probe_ok":
                     raise Invalid("preflight_failed")
+                if args.command == "pilot" and result.get("reason") != "pilot_ok":
+                    raise Invalid("pilot_incomplete")
             case "rollback":
                 await db.rollback(args.scope, args.version)
                 print("Active", args.version)
@@ -205,6 +229,8 @@ def parse() -> argparse.Namespace:
     reserve.add_argument("--selection", type=Path, required=True)
     reserve.add_argument("--holdout", type=Path, required=True)
     for cmd in (
+        "local-check",
+        "pilot",
         "worker",
         "bot",
         "migrate",
