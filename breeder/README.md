@@ -1,0 +1,45 @@
+# Afterhours · Promptbreeder pilot
+
+We use [Dylan Banarse’s Promptbreeder](https://github.com/dylski/promptbreeder) under the [MIT license](LICENSE). The paired task and mutation instructions, hypermutation template and binary tournament are adapted from [mutator.py](https://github.com/dylski/promptbreeder/blob/main/mutator.py) and [ga.py](https://github.com/dylski/promptbreeder/blob/main/ga.py). See [Fernando et al.](https://arxiv.org/abs/2309.16797) for the original method.
+
+## Reproduce locally
+
+Use Python 3.12 with the standard library. From the repository root, set QWEN_SERVER and QWEN_WEIGHTS in a local .env as in [the model setup](../docs/qwen.md). Keep the existing cycle limits. The pilot reads just those paths and five integer limits. It starts a private single-slot loopback llama.cpp server on port 18439 and shuts it down after the run. No provider credentials, database or telemetry needed.
+
+```sh
+python3 -m breeder
+# Use the directory printed at startup for RUN
+python3 -m breeder.audit "$RUN"
+python3 -m breeder.chart "$RUN/report.json" site/promptbreeder.svg
+python3 -m pytest -q breeder/tests
+```
+
+## What changes
+
+One Qwen3-4B-Instruct-2507 model chooses the next action, edits the task instruction and edits its own editing instruction. Generation is restricted to eight literal action names when routing. Only synthetic opening messages enter the routing request. Accuracy counts exact matches against expected_first_action. No generated code is executed. This measures first-action routing only.
+
+The pilot uses a two-member parent–child tournament. The common parent is scored once. Both optimizers receive their respective current training errors, the same 12 public experience and regression examples, six proposals each and the same seed schedule. Fixed always uses the original editing instruction. RSI rewrites its inherited editing instruction in rounds 1, 3 and 5 before proposing a new task instruction. The schedule replaces random hypermutation so the small run exercises recursion. A child replaces its parent on a win or tie. A loss discards both edits. The mutation template and evaluator stay fixed. Ties are neutral moves.
+
+All generations are frozen before scoring the eight public fixture_eval examples. None of those scores feeds selection. The shared generation-zero score is repeated as the baseline. We use the final round for comparison. One seed and eight public cases cannot establish generalization. A single correct answer shifts the score by 12.5 percentage points.
+
+The cycle has one shared hard ceiling. Search opportunities match, actual compute differs. The 275 calls comprise 12 shared training classifications, 78 Fixed calls, 81 RSI calls including three meta edits and 104 held-out classifications. Cached input is included in reported server token totals. Generation uses temperature 0.7 with seed 100 plus round, routing uses greedy decoding with seed 42. Hardware and backend differences can affect reruns. The audit replays saved outputs and verifies selections, predictions and accounting without inference.
+
+## Pilot 01
+
+![Held-out first-action accuracy by generation](../site/promptbreeder.svg)
+
+| Strategy | Initial test | Round 1 | Round 2 | Round 3 | Round 4 | Round 5 | Round 6 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Baseline | 4/8 | 4/8 | 4/8 | 4/8 | 4/8 | 4/8 | 4/8 |
+| Fixed | 4/8 | 4/8 | 4/8 | 4/8 | 4/8 | 4/8 | 4/8 |
+| RSI | 4/8 | 5/8 | 5/8 | 3/8 | 3/8 | 3/8 | 3/8 |
+
+RSI corrected purchase routing on F03 in round 1. The round 3 child tied its parent at 6/12 on selection and replaced it. It lost both ambiguity cases F02 and F08. This illustrates how selection ties can conceal regressions. The final RSI score was one case below the baseline. No sustained advantage was demonstrated.
+
+The run took 83.65989983291365 seconds on the experiment timer including server startup. llama.cpp reported 41,460 tokens across 275 calls. The shared initial evaluation consumed 1,092 tokens, Fixed search 11,152, RSI search 16,432 including meta edits, and held-out scoring 12,784. No external inference was used.
+
+[Report](results/pilot-01/report.json) · [Call log](results/pilot-01/calls.jsonl)
+
+```sh
+python3 -m breeder.audit breeder/results/pilot-01
+```

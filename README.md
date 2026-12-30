@@ -4,6 +4,14 @@
 
 A Russian-language support agent that can edit its procedural memory and the strategy it uses to propose those edits. Python, LangGraph, PostgreSQL and a versioned, reversible release process.
 
+## Local Qwen · Promptbreeder
+
+[Experiment and reproduction guide](breeder/README.md) · [Measured learning curves](site/promptbreeder.svg)
+
+Six rounds of first-action routing on Qwen3 4B. RSI reached 5/8 on held-out scenarios in rounds 1 and 2, finishing at 3/8 against 4/8 for both controls. One pilot, eight public test cases, no sustained advantage. The offline experiment runs independently of the full support stack below.
+
+## Original support workflow
+
 **Research status** · The recursive loop runs end to end with scripted model outputs. Local Qwen inference has been exercised on two public examples. The independent Qwen + GPT comparison is pending. No live RSI advantage is claimed.
 
 | What to explore | Entry point |

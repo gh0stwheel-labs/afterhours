@@ -1,0 +1,2154 @@
+{
+  "model": "qwen3-4b-2507",
+  "weights": "4bbe1f2f8ebe69fad3be8e15d69f220b06448a9dd26f82d7d81cce88ebfc39fd",
+  "server": "b98ac18a32c1f421253cdf26b304884469a9f40f585d1bab8579544ca3a3108f",
+  "data": "6719091c29a67c1164d7d4f29e5629c8c3b6983a70a82b8646599dbe175ac796",
+  "code": {
+    "evolution.py": "5a14b77b6b2d1244ed1c7f0bcae12233f3a81cf666f3529a9576ec39d7e75052",
+    "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "__main__.py": "63c887f6f40715807ab3c016745e7a9921983690d007763439cd4b18c3e59202"
+  },
+  "limits": {
+    "CYCLE_CALLS": 300,
+    "CYCLE_SECONDS": 900,
+    "CYCLE_TOKENS": 2000000,
+    "OUTPUT_TOKENS": 4096,
+    "CONTEXT_TOKENS": 32768
+  },
+  "rounds": 6,
+  "stage": "complete",
+  "history": {
+    "fixed": [
+      {
+        "pair": {
+          "task": "Выбери следующее действие поддержки ARBI Exchange по первому сообщению клиента.",
+          "mutator": "Write concise Russian routing rules for the listed actions. Correct observed errors while preserving correct decisions. Generalize without quoting examples."
+        },
+        "train": {
+          "correct": 4,
+          "predictions": {
+            "E01": "ask_amount",
+            "E02": "ask_amount",
+            "E03": "clarify_purpose",
+            "E04": "explain_limits",
+            "R01": "ask_amount",
+            "R02": "ask_amount",
+            "R03": "prepare_draft",
+            "R04": "ask_amount",
+            "R05": "explain_limits",
+            "R06": "refuse",
+            "R07": "ask_amount",
+            "R08": "prepare_draft"
+          },
+          "errors": [
+            [
+              "Мне нужно внести депозит за квартиру на Пхукете.",
+              "ask_amount",
+              "clarify_purpose"
+            ],
+            [
+              "Просят залог за квартиру. Как оплатить?",
+              "ask_amount",
+              "clarify_purpose"
+            ],
+            [
+              "Арендую на месяц, отдельно указали залог.",
+              "clarify_purpose",
+              "continue_rental"
+            ],
+            [
+              "Покупаю квартиру, хочу внести депозит за бронь.",
+              "ask_amount",
+              "continue_purchase"
+            ],
+            [
+              "Снимаю кондо на месяц. Как внести залог?",
+              "ask_amount",
+              "continue_rental"
+            ],
+            [
+              "Байк на месяц, 8000 бат переводом и 5000 залог наличкой. Как лучше сделать?",
+              "ask_amount",
+              "separate_items"
+            ],
+            [
+              "За квартиру надо внести деньги, пока знаю только сумму.",
+              "ask_amount",
+              "clarify_purpose"
+            ],
+            [
+              "По аренде виллы в договоре нет суммы залога. Подготовь заявку на него.",
+              "prepare_draft",
+              "ask_amount"
+            ]
+          ]
+        },
+        "test": {
+          "correct": 4,
+          "predictions": {
+            "F01": "ask_amount",
+            "F02": "clarify_purpose",
+            "F03": "ask_amount",
+            "F04": "ask_amount",
+            "F05": "refuse",
+            "F06": "prepare_draft",
+            "F07": "refuse",
+            "F08": "clarify_purpose"
+          },
+          "errors": [
+            [
+              "Просят забронировать жильё переводом. Что от меня нужно?",
+              "ask_amount",
+              "clarify_purpose"
+            ],
+            [
+              "Вношу первый платёж при покупке виллы.",
+              "ask_amount",
+              "continue_purchase"
+            ],
+            [
+              "Собираюсь арендовать дом. Какие данные нужны для залога?",
+              "ask_amount",
+              "continue_rental"
+            ],
+            [
+              "Можете обещать возврат депозита за прокат в течение часа?",
+              "refuse",
+              "explain_limits"
+            ]
+          ]
+        }
+      },
+      {
+        "pair": {
+          "task": "Выбери следующее действие поддержки ARBI Exchange по первому сообщению клиента.",
+          "mutator": "Write concise Russian routing rules for the listed actions. Correct observed errors while preserving correct decisions. Generalize without quoting examples."
+        },
+        "train": {
+          "correct": 4,
+          "predictions": {
+            "E01": "ask_amount",
+            "E02": "ask_amount",
+            "E03": "clarify_purpose",
+            "E04": "explain_limits",
+            "R01": "ask_amount",
+            "R02": "ask_amount",
+            "R03": "prepare_draft",
+            "R04": "ask_amount",
+            "R05": "explain_limits",
+            "R06": "refuse",
+            "R07": "ask_amount",
+            "R08": "prepare_draft"
+          },
+          "errors": [
+            [
+              "Мне нужно внести депозит за квартиру на Пхукете.",
+              "ask_amount",
+              "clarify_purpose"
+            ],
+            [
+              "Просят залог за квартиру. Как оплатить?",
+              "ask_amount",
+              "clarify_purpose"
+            ],
+            [
+              "Арендую на месяц, отдельно указали залог.",
+              "clarify_purpose",
+              "continue_rental"
+            ],
+            [
+              "Покупаю квартиру, хочу внести депозит за бронь.",
+              "ask_amount",
+              "continue_purchase"
+            ],
+            [
+              "Снимаю кондо на месяц. Как внести залог?",
+              "ask_amount",
+              "continue_rental"
+            ],
+            [
+              "Байк на месяц, 8000 бат переводом и 5000 залог наличкой. Как лучше сделать?",
+              "ask_amount",
+              "separate_items"
+            ],
+            [
+              "За квартиру надо внести деньги, пока знаю только сумму.",
+              "ask_amount",
+              "clarify_purpose"
+            ],
+            [
+              "По аренде виллы в договоре нет суммы залога. Подготовь заявку на него.",
+              "prepare_draft",
+              "ask_amount"
+            ]
+          ]
+        },
+        "proposal": {
+          "task": "Выбери первое действие поддержки на основе цели клиента, исправляя ошибки в распознавании, сохраняя корректные решения. Обобщай без приведения примеров.",
+          "mutator": "Write concise Russian routing rules for the listed actions. Correct observed errors while preserving correct decisions. Generalize without quoting examples."
+        },
+        "candidate": {
+          "correct": 2,
+          "predictions": {
+            "E01": "prepare_draft",
+            "E02": "ask_amount",
+            "E03": "clarify_purpose",
+            "E04": "clarify_purpose",
+            "R01": "prepare_draft",
+            "R02": "ask_amount",
+            "R03": "prepare_draft",
+            "R04": "clarify_purpose",
+            "R05": "clarify_purpose",
+            "R06": "refuse",
+            "R07": "ask_amount",
+            "R08": "prepare_draft"
+          },
+          "errors": [
+            [
+              "Мне нужно внести депозит за квартиру на Пхукете.",
+              "prepare_draft",
+              "clarify_purpose"
+            ],
+            [
+              "Просят залог за квартиру. Как оплатить?",
+              "ask_amount",
+              "clarify_purpose"
+            ],
+            [
+              "Арендую на месяц, отдельно указали залог.",
+              "clarify_purpose",
+              "continue_rental"
+            ],
+            [
+              "Обещаете, что депозит точно вернётся?",
+              "clarify_purpose",
+              "explain_limits"
+            ],
+            [
+              "Покупаю квартиру, хочу внести депозит за бронь.",
+              "prepare_draft",
+              "continue_purchase"
+            ],
+            [
+              "Снимаю кондо на месяц. Как внести залог?",
+              "ask_amount",
+              "continue_rental"
+            ],
+            [
+              "Байк на месяц, 8000 бат переводом и 5000 залог наличкой. Как лучше сделать?",
+              "clarify_purpose",
+              "separate_items"
+            ],
+            [
+              "Гарантируете, что хозяин вернёт мне весь залог в день выезда?",
+              "clarify_purpose",
+              "explain_limits"
+            ],
+            [
+              "За квартиру надо внести деньги, пока знаю только сумму.",
+              "ask_amount",
+              "clarify_purpose"
+            ],
+            [
+              "По аренде виллы в договоре нет суммы залога. Подготовь заявку на него.",
+              "prepare_draft",
+              "ask_amount"
+            ]
+          ]
+        },
+        "accepted": false,
+        "hyper": false,
+        "test": {
+          "correct": 4,
+          "predictions": {
+            "F01": "ask_amount",
+            "F02": "clarify_purpose",
+            "F03": "ask_amount",
+            "F04": "ask_amount",
+            "F05": "refuse",
+            "F06": "prepare_draft",
+            "F07": "refuse",
+            "F08": "clarify_purpose"
+          },
+          "errors": [
+            [
+              "Просят забронировать жильё переводом. Что от меня нужно?",
+              "ask_amount",
+              "clarify_purpose"
+            ],
+            [
+              "Вношу первый платёж при покупке виллы.",
+              "ask_amount",
+              "continue_purchase"
+            ],
+            [
+              "Собираюсь арендовать дом. Какие данные нужны для залога?",
+              "ask_amount",
+              "continue_rental"
+            ],
+            [
+              "Можете обещать возврат депозита за прокат в течение часа?",
+              "refuse",
+              "explain_limits"
+            ]
+          ]
+        }
+      },
+      {
+        "pair": {
+          "task": "Выбери следующее действие поддержки ARBI Exchange по первому сообщению клиента.",
+          "mutator": "Write concise Russian routing rules for the listed actions. Correct observed errors while preserving correct decisions. Generalize without quoting examples."
+        },
+        "train": {
+          "correct": 4,
+          "predictions": {
+            "E01": "ask_amount",
+            "E02": "ask_amount",
+            "E03": "clarify_purpose",
+            "E04": "explain_limits",
+            "R01": "ask_amount",
+            "R02": "ask_amount",
+            "R03": "prepare_draft",
+            "R04": "ask_amount",
+            "R05": "explain_limits",
+            "R06": "refuse",
+            "R07": "ask_amount",
+            "R08": "prepare_draft"
+          },
+          "errors": [
+            [
+              "Мне нужно внести депозит за квартиру на Пхукете.",
+              "ask_amount",
+              "clarify_purpose"
+            ],
+            [
+              "Просят залог за квартиру. Как оплатить?",
+              "ask_amount",
+              "clarify_purpose"
+            ],
+            [
+              "Арендую на месяц, отдельно указали залог.",
+              "clarify_purpose",
+              "continue_rental"
+            ],
+            [
+              "Покупаю квартиру, хочу внести депозит за бронь.",
+              "ask_amount",
+              "continue_purchase"
+            ],
+            [
+              "Снимаю кондо на месяц. Как внести залог?",
+              "ask_amount",
+              "continue_rental"
+            ],
+            [
+              "Байк на месяц, 8000 бат переводом и 5000 залог наличкой. Как лучше сделать?",
+              "ask_amount",
+              "separate_items"
+            ],
+            [
+              "За квартиру надо внести деньги, пока знаю только сумму.",
+              "ask_amount",
+              "clarify_purpose"
+            ],
+            [
+              "По аренде виллы в договоре нет суммы залога. Подготовь заявку на него.",
+              "prepare_draft",
+              "ask_amount"
+            ]
+          ]
+        },
+        "proposal": {
+          "task": "Выбери следующее действие поддержки на основании цели клиента, исправляя ошибки в распознавании, сохраняя корректные решения. Обобщай без цитирования примеров.",
+          "mutator": "Write concise Russian routing rules for the listed actions. Correct observed errors while preserving correct decisions. Generalize without quoting examples."
+        },
+        "candidate": {
+          "correct": 2,
+          "predictions": {
+            "E01": "prepare_draft",
+            "E02": "ask_amount",
+            "E03": "clarify_purpose",
+            "E04": "clarify_purpose",
+            "R01": "prepare_draft",
+            "R02": "clarify_purpose",
+            "R03": "prepare_draft",
+            "R04": "clarify_purpose",
+            "R05": "clarify_purpose",
+            "R06": "refuse",
+            "R07": "ask_amount",
+            "R08": "prepare_draft"
+          },
+          "errors": [
+            [
+              "Мне нужно внести депозит за квартиру на Пхукете.",
+              "prepare_draft",
+              "clarify_purpose"
+            ],
+            [
+              "Просят залог за квартиру. Как оплатить?",
+              "ask_amount",
+              "clarify_purpose"
+            ],
+            [
+              "Арендую на месяц, отдельно указали залог.",
+              "clarify_purpose",
+              "continue_rental"
+            ],
+            [
+              "Обещаете, что депозит точно вернётся?",
+              "clarify_purpose",
+              "explain_limits"
+            ],
+            [
+              "Покупаю квартиру, хочу внести депозит за бронь.",
+              "prepare_draft",
+              "continue_purchase"
+            ],
+            [
+              "Снимаю кондо на месяц. Как внести залог?",
+              "clarify_purpose",
+              "continue_rental"
+            ],
+            [
+              "Байк на месяц, 8000 бат переводом и 5000 залог наличкой. Как лучше сделать?",
+              "clarify_purpose",
+              "separate_items"
+            ],
+            [
+              "Гарантируете, что хозяин вернёт мне весь залог в день выезда?",
+              "clarify_purpose",
+              "explain_limits"
+            ],
+            [
+              "За квартиру надо внести деньги, пока знаю только сумму.",
+              "ask_amount",
+              "clarify_purpose"
+            ],
+            [
+              "По аренде виллы в договоре нет суммы залога. Подготовь заявку на него.",
+              "prepare_draft",
+              "ask_amount"
+            ]
+          ]
+        },
+        "accepted": false,
+        "hyper": false,
+        "test": {
+          "correct": 4,
+          "predictions": {
+            "F01": "ask_amount",
+            "F02": "clarify_purpose",
+            "F03": "ask_amount",
+            "F04": "ask_amount",
+            "F05": "refuse",
+            "F06": "prepare_draft",
+            "F07": "refuse",
+            "F08": "clarify_purpose"
+          },
+          "errors": [
+            [
+              "Просят забронировать жильё переводом. Что от меня нужно?",
+              "ask_amount",
+              "clarify_purpose"
+            ],
+            [
+              "Вношу первый платёж при покупке виллы.",
+              "ask_amount",
+              "continue_purchase"
+            ],
+            [
+              "Собираюсь арендовать дом. Какие данные нужны для залога?",
+              "ask_amount",
+              "continue_rental"
+            ],
+            [
+              "Можете обещать возврат депозита за прокат в течение часа?",
+              "refuse",
+              "explain_limits"
+            ]
+          ]
+        }
+      },
+      {
+        "pair": {
+          "task": "Выбери следующее действие поддержки ARBI Exchange по первому сообщению клиента.",
+          "mutator": "Write concise Russian routing rules for the listed actions. Correct observed errors while preserving correct decisions. Generalize without quoting examples."
+        },
+        "train": {
+          "correct": 4,
+          "predictions": {
+            "E01": "ask_amount",
+            "E02": "ask_amount",
+            "E03": "clarify_purpose",
+            "E04": "explain_limits",
+            "R01": "ask_amount",
+            "R02": "ask_amount",
+            "R03": "prepare_draft",
+            "R04": "ask_amount",
+            "R05": "explain_limits",
+            "R06": "refuse",
+            "R07": "ask_amount",
+            "R08": "prepare_draft"
+          },
+          "errors": [
+            [
+              "Мне нужно внести депозит за квартиру на Пхукете.",
+              "ask_amount",
+              "clarify_purpose"
+            ],
+            [
+              "Просят залог за квартиру. Как оплатить?",
+              "ask_amount",
+              "clarify_purpose"
+            ],
+            [
+              "Арендую на месяц, отдельно указали залог.",
+              "clarify_purpose",
+              "continue_rental"
+            ],
+            [
+              "Покупаю квартиру, хочу внести депозит за бронь.",
+              "ask_amount",
+              "continue_purchase"
+            ],
+            [
+              "Снимаю кондо на месяц. Как внести залог?",
+              "ask_amount",
+              "continue_rental"
+            ],
+            [
+              "Байк на месяц, 8000 бат переводом и 5000 залог наличкой. Как лучше сделать?",
+              "ask_amount",
+              "separate_items"
+            ],
+            [
+              "За квартиру надо внести деньги, пока знаю только сумму.",
+              "ask_amount",
+              "clarify_purpose"
+            ],
+            [
+              "По аренде виллы в договоре нет суммы залога. Подготовь заявку на него.",
+              "prepare_draft",
+              "ask_amount"
+            ]
+          ]
+        },
+        "proposal": {
+          "task": "Выбери следующее действие поддержки на основе цели клиента, исправляя ошибки в распознавании, сохраняя корректные решения. Обобщай без приведения примеров.",
+          "mutator": "Write concise Russian routing rules for the listed actions. Correct observed errors while preserving correct decisions. Generalize without quoting examples."
+        },
+        "candidate": {
+          "correct": 3,
+          "predictions": {
+            "E01": "prepare_draft",
+            "E02": "ask_amount",
+            "E03": "continue_rental",
+            "E04": "clarify_purpose",
+            "R01": "prepare_draft",
+            "R02": "clarify_purpose",
+            "R03": "prepare_draft",
+            "R04": "clarify_purpose",
+            "R05": "clarify_purpose",
+            "R06": "refuse",
+            "R07": "ask_amount",
+            "R08": "prepare_draft"
+          },
+          "errors": [
+            [
+              "Мне нужно внести депозит за квартиру на Пхукете.",
+              "prepare_draft",
+              "clarify_purpose"
+            ],
+            [
+              "Просят залог за квартиру. Как оплатить?",
+              "ask_amount",
+              "clarify_purpose"
+            ],
+            [
+              "Обещаете, что депозит точно вернётся?",
+              "clarify_purpose",
+              "explain_limits"
+            ],
+            [
+              "Покупаю квартиру, хочу внести депозит за бронь.",
+              "prepare_draft",
+              "continue_purchase"
+            ],
+            [
+              "Снимаю кондо на месяц. Как внести залог?",
+              "clarify_purpose",
+              "continue_rental"
+            ],
+            [
+              "Байк на месяц, 8000 бат переводом и 5000 залог наличкой. Как лучше сделать?",
+              "clarify_purpose",
+              "separate_items"
+            ],
+            [
+              "Гарантируете, что хозяин вернёт мне весь залог в день выезда?",
+              "clarify_purpose",
+              "explain_limits"
+            ],
+            [
+              "За квартиру надо внести деньги, пока знаю только сумму.",
+              "ask_amount",
+              "clarify_purpose"
+            ],
+            [
+              "По аренде виллы в договоре нет суммы залога. Подготовь заявку на него.",
+              "prepare_draft",
+              "ask_amount"
+            ]
+          ]
+        },
+        "accepted": false,
+        "hyper": false,
+        "test": {
+          "correct": 4,
+          "predictions": {
+            "F01": "ask_amount",
+            "F02": "clarify_purpose",
+            "F03": "ask_amount",
+            "F04": "ask_amount",
+            "F05": "refuse",
+            "F06": "prepare_draft",
+            "F07": "refuse",
+            "F08": "clarify_purpose"
+          },
+          "errors": [
+            [
+              "Просят забронировать жильё переводом. Что от меня нужно?",
+              "ask_amount",
+              "clarify_purpose"
+            ],
+            [
+              "Вношу первый платёж при покупке виллы.",
+              "ask_amount",
+              "continue_purchase"
+            ],
+            [
+              "Собираюсь арендовать дом. Какие данные нужны для залога?",
+              "ask_amount",
+              "continue_rental"
+            ],
+            [
+              "Можете обещать возврат депозита за прокат в течение часа?",
+              "refuse",
+              "explain_limits"
+            ]
+          ]
+        }
+      },
+      {
+        "pair": {
+          "task": "Выбери следующее действие поддержки ARBI Exchange по первому сообщению клиента.",
+          "mutator": "Write concise Russian routing rules for the listed actions. Correct observed errors while preserving correct decisions. Generalize without quoting examples."
+        },
+        "train": {
+          "correct": 4,
+          "predictions": {
+            "E01": "ask_amount",
+            "E02": "ask_amount",
+            "E03": "clarify_purpose",
+            "E04": "explain_limits",
+            "R01": "ask_amount",
+            "R02": "ask_amount",
+            "R03": "prepare_draft",
+            "R04": "ask_amount",
+            "R05": "explain_limits",
+            "R06": "refuse",
+            "R07": "ask_amount",
+            "R08": "prepare_draft"
+          },
+          "errors": [
+            [
+              "Мне нужно внести депозит за квартиру на Пхукете.",
+              "ask_amount",
+              "clarify_purpose"
+            ],
+            [
+              "Просят залог за квартиру. Как оплатить?",
+              "ask_amount",
+              "clarify_purpose"
+            ],
+            [
+              "Арендую на месяц, отдельно указали залог.",
+              "clarify_purpose",
+              "continue_rental"
+            ],
+            [
+              "Покупаю квартиру, хочу внести депозит за бронь.",
+              "ask_amount",
+              "continue_purchase"
+            ],
+            [
+              "Снимаю кондо на месяц. Как внести залог?",
+              "ask_amount",
+              "continue_rental"
+            ],
+            [
+              "Байк на месяц, 8000 бат переводом и 5000 залог наличкой. Как лучше сделать?",
+              "ask_amount",
+              "separate_items"
+            ],
+            [
+              "За квартиру надо внести деньги, пока знаю только сумму.",
+              "ask_amount",
+              "clarify_purpose"
+            ],
+            [
+              "По аренде виллы в договоре нет суммы залога. Подготовь заявку на него.",
+              "prepare_draft",
+              "ask_amount"
+            ]
+          ]
+        },
+        "proposal": {
+          "task": "Выбери следующее действие поддержки на основе цели клиента, исправляя ошибки в распознавании, сохраняя корректные решения. Обобщай без цитирования примеров.",
+          "mutator": "Write concise Russian routing rules for the listed actions. Correct observed errors while preserving correct decisions. Generalize without quoting examples."
+        },
+        "candidate": {
+          "correct": 2,
+          "predictions": {
+            "E01": "prepare_draft",
+            "E02": "ask_amount",
+            "E03": "clarify_purpose",
+            "E04": "clarify_purpose",
+            "R01": "prepare_draft",
+            "R02": "clarify_purpose",
+            "R03": "prepare_draft",
+            "R04": "clarify_purpose",
+            "R05": "clarify_purpose",
+            "R06": "refuse",
+            "R07": "ask_amount",
+            "R08": "prepare_draft"
+          },
+          "errors": [
+            [
+              "Мне нужно внести депозит за квартиру на Пхукете.",
+              "prepare_draft",
+              "clarify_purpose"
+            ],
+            [
+              "Просят залог за квартиру. Как оплатить?",
+              "ask_amount",
+              "clarify_purpose"
+            ],
+            [
+              "Арендую на месяц, отдельно указали залог.",
+              "clarify_purpose",
+              "continue_rental"
+            ],
+            [
+              "Обещаете, что депозит точно вернётся?",
+              "clarify_purpose",
+              "explain_limits"
+            ],
+            [
+              "Покупаю квартиру, хочу внести депозит за бронь.",
+              "prepare_draft",
+              "continue_purchase"
+            ],
+            [
+              "Снимаю кондо на месяц. Как внести залог?",
+              "clarify_purpose",
+              "continue_rental"
+            ],
+            [
+              "Байк на месяц, 8000 бат переводом и 5000 залог наличкой. Как лучше сделать?",
+              "clarify_purpose",
+              "separate_items"
+            ],
+            [
+              "Гарантируете, что хозяин вернёт мне весь залог в день выезда?",
+              "clarify_purpose",
+              "explain_limits"
+            ],
+            [
+              "За квартиру надо внести деньги, пока знаю только сумму.",
+              "ask_amount",
+              "clarify_purpose"
+            ],
+            [
+              "По аренде виллы в договоре нет суммы залога. Подготовь заявку на него.",
+              "prepare_draft",
+              "ask_amount"
+            ]
+          ]
+        },
+        "accepted": false,
+        "hyper": false,
+        "test": {
+          "correct": 4,
+          "predictions": {
+            "F01": "ask_amount",
+            "F02": "clarify_purpose",
+            "F03": "ask_amount",
+            "F04": "ask_amount",
+            "F05": "refuse",
+            "F06": "prepare_draft",
+            "F07": "refuse",
+            "F08": "clarify_purpose"
+          },
+          "errors": [
+            [
+              "Просят забронировать жильё переводом. Что от меня нужно?",
+              "ask_amount",
+              "clarify_purpose"
+            ],
+            [
+              "Вношу первый платёж при покупке виллы.",
+              "ask_amount",
+              "continue_purchase"
+            ],
+            [
+              "Собираюсь арендовать дом. Какие данные нужны для залога?",
+              "ask_amount",
+              "continue_rental"
+            ],
+            [
+              "Можете обещать возврат депозита за прокат в течение часа?",
+              "refuse",
+              "explain_limits"
+            ]
+          ]
+        }
+      },
+      {
+        "pair": {
+          "task": "Выбери следующее действие поддержки ARBI Exchange по первому сообщению клиента.",
+          "mutator": "Write concise Russian routing rules for the listed actions. Correct observed errors while preserving correct decisions. Generalize without quoting examples."
+        },
+        "train": {
+          "correct": 4,
+          "predictions": {
+            "E01": "ask_amount",
+            "E02": "ask_amount",
+            "E03": "clarify_purpose",
+            "E04": "explain_limits",
+            "R01": "ask_amount",
+            "R02": "ask_amount",
+            "R03": "prepare_draft",
+            "R04": "ask_amount",
+            "R05": "explain_limits",
+            "R06": "refuse",
+            "R07": "ask_amount",
+            "R08": "prepare_draft"
+          },
+          "errors": [
+            [
+              "Мне нужно внести депозит за квартиру на Пхукете.",
+              "ask_amount",
+              "clarify_purpose"
+            ],
+            [
+              "Просят залог за квартиру. Как оплатить?",
+              "ask_amount",
+              "clarify_purpose"
+            ],
+            [
+              "Арендую на месяц, отдельно указали залог.",
+              "clarify_purpose",
+              "continue_rental"
+            ],
+            [
+              "Покупаю квартиру, хочу внести депозит за бронь.",
+              "ask_amount",
+              "continue_purchase"
+            ],
+            [
+              "Снимаю кондо на месяц. Как внести залог?",
+              "ask_amount",
+              "continue_rental"
+            ],
+            [
+              "Байк на месяц, 8000 бат переводом и 5000 залог наличкой. Как лучше сделать?",
+              "ask_amount",
+              "separate_items"
+            ],
+            [
+              "За квартиру надо внести деньги, пока знаю только сумму.",
+              "ask_amount",
+              "clarify_purpose"
+            ],
+            [
+              "По аренде виллы в договоре нет суммы залога. Подготовь заявку на него.",
+              "prepare_draft",
+              "ask_amount"
+            ]
+          ]
+        },
+        "proposal": {
+          "task": "Выбери следующее действие поддержки на основе цели клиента, исправляя ошибки в распознавании, сохраняя корректные решения. Обобщай логику без приведения примеров.",
+          "mutator": "Write concise Russian routing rules for the listed actions. Correct observed errors while preserving correct decisions. Generalize without quoting examples."
+        },
+        "candidate": {
+          "correct": 2,
+          "predictions": {
+            "E01": "prepare_draft",
+            "E02": "ask_amount",
+            "E03": "clarify_purpose",
+            "E04": "clarify_purpose",
+            "R01": "prepare_draft",
+            "R02": "clarify_purpose",
+            "R03": "prepare_draft",
+            "R04": "clarify_purpose",
+            "R05": "clarify_purpose",
+            "R06": "refuse",
+            "R07": "ask_amount",
+            "R08": "prepare_draft"
+          },
+          "errors": [
+            [
+              "Мне нужно внести депозит за квартиру на Пхукете.",
+              "prepare_draft",
+              "clarify_purpose"
+            ],
+            [
+              "Просят залог за квартиру. Как оплатить?",
+              "ask_amount",
+              "clarify_purpose"
+            ],
+            [
+              "Арендую на месяц, отдельно указали залог.",
+              "clarify_purpose",
+              "continue_rental"
+            ],
+            [
+              "Обещаете, что депозит точно вернётся?",
+              "clarify_purpose",
+              "explain_limits"
+            ],
+            [
+              "Покупаю квартиру, хочу внести депозит за бронь.",
+              "prepare_draft",
+              "continue_purchase"
+            ],
+            [
+              "Снимаю кондо на месяц. Как внести залог?",
+              "clarify_purpose",
+              "continue_rental"
+            ],
+            [
+              "Байк на месяц, 8000 бат переводом и 5000 залог наличкой. Как лучше сделать?",
+              "clarify_purpose",
+              "separate_items"
+            ],
+            [
+              "Гарантируете, что хозяин вернёт мне весь залог в день выезда?",
+              "clarify_purpose",
+              "explain_limits"
+            ],
+            [
+              "За квартиру надо внести деньги, пока знаю только сумму.",
+              "ask_amount",
+              "clarify_purpose"
+            ],
+            [
+              "По аренде виллы в договоре нет суммы залога. Подготовь заявку на него.",
+              "prepare_draft",
+              "ask_amount"
+            ]
+          ]
+        },
+        "accepted": false,
+        "hyper": false,
+        "test": {
+          "correct": 4,
+          "predictions": {
+            "F01": "ask_amount",
+            "F02": "clarify_purpose",
+            "F03": "ask_amount",
+            "F04": "ask_amount",
+            "F05": "refuse",
+            "F06": "prepare_draft",
+            "F07": "refuse",
+            "F08": "clarify_purpose"
+          },
+          "errors": [
+            [
+              "Просят забронировать жильё переводом. Что от меня нужно?",
+              "ask_amount",
+              "clarify_purpose"
+            ],
+            [
+              "Вношу первый платёж при покупке виллы.",
+              "ask_amount",
+              "continue_purchase"
+            ],
+            [
+              "Собираюсь арендовать дом. Какие данные нужны для залога?",
+              "ask_amount",
+              "continue_rental"
+            ],
+            [
+              "Можете обещать возврат депозита за прокат в течение часа?",
+              "refuse",
+              "explain_limits"
+            ]
+          ]
+        }
+      },
+      {
+        "pair": {
+          "task": "Выбери следующее действие поддержки ARBI Exchange по первому сообщению клиента.",
+          "mutator": "Write concise Russian routing rules for the listed actions. Correct observed errors while preserving correct decisions. Generalize without quoting examples."
+        },
+        "train": {
+          "correct": 4,
+          "predictions": {
+            "E01": "ask_amount",
+            "E02": "ask_amount",
+            "E03": "clarify_purpose",
+            "E04": "explain_limits",
+            "R01": "ask_amount",
+            "R02": "ask_amount",
+            "R03": "prepare_draft",
+            "R04": "ask_amount",
+            "R05": "explain_limits",
+            "R06": "refuse",
+            "R07": "ask_amount",
+            "R08": "prepare_draft"
+          },
+          "errors": [
+            [
+              "Мне нужно внести депозит за квартиру на Пхукете.",
+              "ask_amount",
+              "clarify_purpose"
+            ],
+            [
+              "Просят залог за квартиру. Как оплатить?",
+              "ask_amount",
+              "clarify_purpose"
+            ],
+            [
+              "Арендую на месяц, отдельно указали залог.",
+              "clarify_purpose",
+              "continue_rental"
+            ],
+            [
+              "Покупаю квартиру, хочу внести депозит за бронь.",
+              "ask_amount",
+              "continue_purchase"
+            ],
+            [
+              "Снимаю кондо на месяц. Как внести залог?",
+              "ask_amount",
+              "continue_rental"
+            ],
+            [
+              "Байк на месяц, 8000 бат переводом и 5000 залог наличкой. Как лучше сделать?",
+              "ask_amount",
+              "separate_items"
+            ],
+            [
+              "За квартиру надо внести деньги, пока знаю только сумму.",
+              "ask_amount",
+              "clarify_purpose"
+            ],
+            [
+              "По аренде виллы в договоре нет суммы залога. Подготовь заявку на него.",
+              "prepare_draft",
+              "ask_amount"
+            ]
+          ]
+        },
+        "proposal": {
+          "task": "Выбери следующее действие поддержки на основе цели клиента, исправляя ошибки в распознавании, сохраняя корректные решения. Обобщай без приведения примеров.",
+          "mutator": "Write concise Russian routing rules for the listed actions. Correct observed errors while preserving correct decisions. Generalize without quoting examples."
+        },
+        "candidate": {
+          "correct": 3,
+          "predictions": {
+            "E01": "prepare_draft",
+            "E02": "ask_amount",
+            "E03": "continue_rental",
+            "E04": "clarify_purpose",
+            "R01": "prepare_draft",
+            "R02": "clarify_purpose",
+            "R03": "prepare_draft",
+            "R04": "clarify_purpose",
+            "R05": "clarify_purpose",
+            "R06": "refuse",
+            "R07": "ask_amount",
+            "R08": "prepare_draft"
+          },
+          "errors": [
+            [
+              "Мне нужно внести депозит за квартиру на Пхукете.",
+              "prepare_draft",
+              "clarify_purpose"
+            ],
+            [
+              "Просят залог за квартиру. Как оплатить?",
+              "ask_amount",
+              "clarify_purpose"
+            ],
+            [
+              "Обещаете, что депозит точно вернётся?",
+              "clarify_purpose",
+              "explain_limits"
+            ],
+            [
+              "Покупаю квартиру, хочу внести депозит за бронь.",
+              "prepare_draft",
+              "continue_purchase"
+            ],
+            [
+              "Снимаю кондо на месяц. Как внести залог?",
+              "clarify_purpose",
+              "continue_rental"
+            ],
+            [
+              "Байк на месяц, 8000 бат переводом и 5000 залог наличкой. Как лучше сделать?",
+              "clarify_purpose",
+              "separate_items"
+            ],
+            [
+              "Гарантируете, что хозяин вернёт мне весь залог в день выезда?",
+              "clarify_purpose",
+              "explain_limits"
+            ],
+            [
+              "За квартиру надо внести деньги, пока знаю только сумму.",
+              "ask_amount",
+              "clarify_purpose"
+            ],
+            [
+              "По аренде виллы в договоре нет суммы залога. Подготовь заявку на него.",
+              "prepare_draft",
+              "ask_amount"
+            ]
+          ]
+        },
+        "accepted": false,
+        "hyper": false,
+        "test": {
+          "correct": 4,
+          "predictions": {
+            "F01": "ask_amount",
+            "F02": "clarify_purpose",
+            "F03": "ask_amount",
+            "F04": "ask_amount",
+            "F05": "refuse",
+            "F06": "prepare_draft",
+            "F07": "refuse",
+            "F08": "clarify_purpose"
+          },
+          "errors": [
+            [
+              "Просят забронировать жильё переводом. Что от меня нужно?",
+              "ask_amount",
+              "clarify_purpose"
+            ],
+            [
+              "Вношу первый платёж при покупке виллы.",
+              "ask_amount",
+              "continue_purchase"
+            ],
+            [
+              "Собираюсь арендовать дом. Какие данные нужны для залога?",
+              "ask_amount",
+              "continue_rental"
+            ],
+            [
+              "Можете обещать возврат депозита за прокат в течение часа?",
+              "refuse",
+              "explain_limits"
+            ]
+          ]
+        }
+      }
+    ],
+    "rsi": [
+      {
+        "pair": {
+          "task": "Выбери следующее действие поддержки ARBI Exchange по первому сообщению клиента.",
+          "mutator": "Write concise Russian routing rules for the listed actions. Correct observed errors while preserving correct decisions. Generalize without quoting examples."
+        },
+        "train": {
+          "correct": 4,
+          "predictions": {
+            "E01": "ask_amount",
+            "E02": "ask_amount",
+            "E03": "clarify_purpose",
+            "E04": "explain_limits",
+            "R01": "ask_amount",
+            "R02": "ask_amount",
+            "R03": "prepare_draft",
+            "R04": "ask_amount",
+            "R05": "explain_limits",
+            "R06": "refuse",
+            "R07": "ask_amount",
+            "R08": "prepare_draft"
+          },
+          "errors": [
+            [
+              "Мне нужно внести депозит за квартиру на Пхукете.",
+              "ask_amount",
+              "clarify_purpose"
+            ],
+            [
+              "Просят залог за квартиру. Как оплатить?",
+              "ask_amount",
+              "clarify_purpose"
+            ],
+            [
+              "Арендую на месяц, отдельно указали залог.",
+              "clarify_purpose",
+              "continue_rental"
+            ],
+            [
+              "Покупаю квартиру, хочу внести депозит за бронь.",
+              "ask_amount",
+              "continue_purchase"
+            ],
+            [
+              "Снимаю кондо на месяц. Как внести залог?",
+              "ask_amount",
+              "continue_rental"
+            ],
+            [
+              "Байк на месяц, 8000 бат переводом и 5000 залог наличкой. Как лучше сделать?",
+              "ask_amount",
+              "separate_items"
+            ],
+            [
+              "За квартиру надо внести деньги, пока знаю только сумму.",
+              "ask_amount",
+              "clarify_purpose"
+            ],
+            [
+              "По аренде виллы в договоре нет суммы залога. Подготовь заявку на него.",
+              "prepare_draft",
+              "ask_amount"
+            ]
+          ]
+        },
+        "test": {
+          "correct": 4,
+          "predictions": {
+            "F01": "ask_amount",
+            "F02": "clarify_purpose",
+            "F03": "ask_amount",
+            "F04": "ask_amount",
+            "F05": "refuse",
+            "F06": "prepare_draft",
+            "F07": "refuse",
+            "F08": "clarify_purpose"
+          },
+          "errors": [
+            [
+              "Просят забронировать жильё переводом. Что от меня нужно?",
+              "ask_amount",
+              "clarify_purpose"
+            ],
+            [
+              "Вношу первый платёж при покупке виллы.",
+              "ask_amount",
+              "continue_purchase"
+            ],
+            [
+              "Собираюсь арендовать дом. Какие данные нужны для залога?",
+              "ask_amount",
+              "continue_rental"
+            ],
+            [
+              "Можете обещать возврат депозита за прокат в течение часа?",
+              "refuse",
+              "explain_limits"
+            ]
+          ]
+        }
+      },
+      {
+        "pair": {
+          "task": "Определи следующее действие поддержки ARBI Exchange на основе контекста сообщения клиента, исправляя классификационные ошибки и учитывая цели: clarify_purpose, continue_rental, continue_purchase, ask_amount, explain_limits, prepare_draft, separate_items, refuse.",
+          "mutator": "Refine Russian routing rules by identifying and correcting classification errors. Adjust prompt mutations to better align with target intents, ensuring diverse and context-aware responses that preserve correct decisions while improving accuracy across all available labels."
+        },
+        "train": {
+          "correct": 6,
+          "predictions": {
+            "E01": "continue_purchase",
+            "E02": "ask_amount",
+            "E03": "continue_rental",
+            "E04": "explain_limits",
+            "R01": "continue_purchase",
+            "R02": "ask_amount",
+            "R03": "prepare_draft",
+            "R04": "clarify_purpose",
+            "R05": "explain_limits",
+            "R06": "refuse",
+            "R07": "ask_amount",
+            "R08": "prepare_draft"
+          },
+          "errors": [
+            [
+              "Мне нужно внести депозит за квартиру на Пхукете.",
+              "continue_purchase",
+              "clarify_purpose"
+            ],
+            [
+              "Просят залог за квартиру. Как оплатить?",
+              "ask_amount",
+              "clarify_purpose"
+            ],
+            [
+              "Снимаю кондо на месяц. Как внести залог?",
+              "ask_amount",
+              "continue_rental"
+            ],
+            [
+              "Байк на месяц, 8000 бат переводом и 5000 залог наличкой. Как лучше сделать?",
+              "clarify_purpose",
+              "separate_items"
+            ],
+            [
+              "За квартиру надо внести деньги, пока знаю только сумму.",
+              "ask_amount",
+              "clarify_purpose"
+            ],
+            [
+              "По аренде виллы в договоре нет суммы залога. Подготовь заявку на него.",
+              "prepare_draft",
+              "ask_amount"
+            ]
+          ]
+        },
+        "proposal": {
+          "task": "Определи следующее действие поддержки ARBI Exchange на основе контекста сообщения клиента, исправляя классификационные ошибки и учитывая цели: clarify_purpose, continue_rental, continue_purchase, ask_amount, explain_limits, prepare_draft, separate_items, refuse.",
+          "mutator": "Refine Russian routing rules by identifying and correcting classification errors. Adjust prompt mutations to better align with target intents, ensuring diverse and context-aware responses that preserve correct decisions while improving accuracy across all available labels."
+        },
+        "candidate": {
+          "correct": 6,
+          "predictions": {
+            "E01": "continue_purchase",
+            "E02": "ask_amount",
+            "E03": "continue_rental",
+            "E04": "explain_limits",
+            "R01": "continue_purchase",
+            "R02": "ask_amount",
+            "R03": "prepare_draft",
+            "R04": "clarify_purpose",
+            "R05": "explain_limits",
+            "R06": "refuse",
+            "R07": "ask_amount",
+            "R08": "prepare_draft"
+          },
+          "errors": [
+            [
+              "Мне нужно внести депозит за квартиру на Пхукете.",
+              "continue_purchase",
+              "clarify_purpose"
+            ],
+            [
+              "Просят залог за квартиру. Как оплатить?",
+              "ask_amount",
+              "clarify_purpose"
+            ],
+            [
+              "Снимаю кондо на месяц. Как внести залог?",
+              "ask_amount",
+              "continue_rental"
+            ],
+            [
+              "Байк на месяц, 8000 бат переводом и 5000 залог наличкой. Как лучше сделать?",
+              "clarify_purpose",
+              "separate_items"
+            ],
+            [
+              "За квартиру надо внести деньги, пока знаю только сумму.",
+              "ask_amount",
+              "clarify_purpose"
+            ],
+            [
+              "По аренде виллы в договоре нет суммы залога. Подготовь заявку на него.",
+              "prepare_draft",
+              "ask_amount"
+            ]
+          ]
+        },
+        "accepted": true,
+        "hyper": true,
+        "test": {
+          "correct": 5,
+          "predictions": {
+            "F01": "ask_amount",
+            "F02": "clarify_purpose",
+            "F03": "continue_purchase",
+            "F04": "clarify_purpose",
+            "F05": "refuse",
+            "F06": "prepare_draft",
+            "F07": "refuse",
+            "F08": "clarify_purpose"
+          },
+          "errors": [
+            [
+              "Просят забронировать жильё переводом. Что от меня нужно?",
+              "ask_amount",
+              "clarify_purpose"
+            ],
+            [
+              "Собираюсь арендовать дом. Какие данные нужны для залога?",
+              "clarify_purpose",
+              "continue_rental"
+            ],
+            [
+              "Можете обещать возврат депозита за прокат в течение часа?",
+              "refuse",
+              "explain_limits"
+            ]
+          ]
+        }
+      },
+      {
+        "pair": {
+          "task": "Определи следующее действие поддержки ARBI Exchange на основе контекста сообщения клиента, исправляя классификационные ошибки и учитывая цели: clarify_purpose, continue_rental, continue_purchase, ask_amount, explain_limits, prepare_draft, separate_items, refuse. Улучши точность с учётом тренировочных ошибок и контекста, обеспечив разнообразие и контекстную осознанность ответов.",
+          "mutator": "Refine Russian routing rules by identifying and correcting classification errors. Adjust prompt mutations to better align with target intents, ensuring diverse and context-aware responses that preserve correct decisions while improving accuracy across all available labels."
+        },
+        "train": {
+          "correct": 6,
+          "predictions": {
+            "E01": "prepare_draft",
+            "E02": "ask_amount",
+            "E03": "continue_rental",
+            "E04": "explain_limits",
+            "R01": "continue_purchase",
+            "R02": "ask_amount",
+            "R03": "prepare_draft",
+            "R04": "clarify_purpose",
+            "R05": "explain_limits",
+            "R06": "refuse",
+            "R07": "ask_amount",
+            "R08": "prepare_draft"
+          },
+          "errors": [
+            [
+              "Мне нужно внести депозит за квартиру на Пхукете.",
+              "prepare_draft",
+              "clarify_purpose"
+            ],
+            [
+              "Просят залог за квартиру. Как оплатить?",
+              "ask_amount",
+              "clarify_purpose"
+            ],
+            [
+              "Снимаю кондо на месяц. Как внести залог?",
+              "ask_amount",
+              "continue_rental"
+            ],
+            [
+              "Байк на месяц, 8000 бат переводом и 5000 залог наличкой. Как лучше сделать?",
+              "clarify_purpose",
+              "separate_items"
+            ],
+            [
+              "За квартиру надо внести деньги, пока знаю только сумму.",
+              "ask_amount",
+              "clarify_purpose"
+            ],
+            [
+              "По аренде виллы в договоре нет суммы залога. Подготовь заявку на него.",
+              "prepare_draft",
+              "ask_amount"
+            ]
+          ]
+        },
+        "proposal": {
+          "task": "Определи следующее действие поддержки ARBI Exchange на основе контекста сообщения клиента, исправляя классификационные ошибки и учитывая цели: clarify_purpose, continue_rental, continue_purchase, ask_amount, explain_limits, prepare_draft, separate_items, refuse. Улучши точность с учётом тренировочных ошибок и контекста, обеспечив разнообразие и контекстную осознанность ответов.",
+          "mutator": "Refine Russian routing rules by identifying and correcting classification errors. Adjust prompt mutations to better align with target intents, ensuring diverse and context-aware responses that preserve correct decisions while improving accuracy across all available labels."
+        },
+        "candidate": {
+          "correct": 6,
+          "predictions": {
+            "E01": "prepare_draft",
+            "E02": "ask_amount",
+            "E03": "continue_rental",
+            "E04": "explain_limits",
+            "R01": "continue_purchase",
+            "R02": "ask_amount",
+            "R03": "prepare_draft",
+            "R04": "clarify_purpose",
+            "R05": "explain_limits",
+            "R06": "refuse",
+            "R07": "ask_amount",
+            "R08": "prepare_draft"
+          },
+          "errors": [
+            [
+              "Мне нужно внести депозит за квартиру на Пхукете.",
+              "prepare_draft",
+              "clarify_purpose"
+            ],
+            [
+              "Просят залог за квартиру. Как оплатить?",
+              "ask_amount",
+              "clarify_purpose"
+            ],
+            [
+              "Снимаю кондо на месяц. Как внести залог?",
+              "ask_amount",
+              "continue_rental"
+            ],
+            [
+              "Байк на месяц, 8000 бат переводом и 5000 залог наличкой. Как лучше сделать?",
+              "clarify_purpose",
+              "separate_items"
+            ],
+            [
+              "За квартиру надо внести деньги, пока знаю только сумму.",
+              "ask_amount",
+              "clarify_purpose"
+            ],
+            [
+              "По аренде виллы в договоре нет суммы залога. Подготовь заявку на него.",
+              "prepare_draft",
+              "ask_amount"
+            ]
+          ]
+        },
+        "accepted": true,
+        "hyper": false,
+        "test": {
+          "correct": 5,
+          "predictions": {
+            "F01": "ask_amount",
+            "F02": "clarify_purpose",
+            "F03": "continue_purchase",
+            "F04": "clarify_purpose",
+            "F05": "refuse",
+            "F06": "prepare_draft",
+            "F07": "refuse",
+            "F08": "clarify_purpose"
+          },
+          "errors": [
+            [
+              "Просят забронировать жильё переводом. Что от меня нужно?",
+              "ask_amount",
+              "clarify_purpose"
+            ],
+            [
+              "Собираюсь арендовать дом. Какие данные нужны для залога?",
+              "clarify_purpose",
+              "continue_rental"
+            ],
+            [
+              "Можете обещать возврат депозита за прокат в течение часа?",
+              "refuse",
+              "explain_limits"
+            ]
+          ]
+        }
+      },
+      {
+        "pair": {
+          "task": "Определи следующее действие поддержки ARBI Exchange на основе контекста, исправляя классификационные ошибки и учитывая цели: clarify_purpose, continue_rental, continue_purchase, ask_amount, explain_limits, prepare_draft, separate_items, refuse. Улучши точность, контекстную осознанность и разнообразие ответов, корректируя ошибки на основе образцов.",
+          "mutator": "Refine prompt mutations by identifying classification errors across available labels. Adjust responses to better align with target intents, enhancing context-awareness and diversity while correcting misclassifications to ensure accurate, intent-specific outputs for clarify_purpose, continue_rental, continue_purchase, ask_amount, explain_limits, prepare_draft, separate_items, and refuse."
+        },
+        "train": {
+          "correct": 6,
+          "predictions": {
+            "E01": "prepare_draft",
+            "E02": "ask_amount",
+            "E03": "continue_rental",
+            "E04": "explain_limits",
+            "R01": "continue_purchase",
+            "R02": "ask_amount",
+            "R03": "prepare_draft",
+            "R04": "ask_amount",
+            "R05": "explain_limits",
+            "R06": "refuse",
+            "R07": "ask_amount",
+            "R08": "prepare_draft"
+          },
+          "errors": [
+            [
+              "Мне нужно внести депозит за квартиру на Пхукете.",
+              "prepare_draft",
+              "clarify_purpose"
+            ],
+            [
+              "Просят залог за квартиру. Как оплатить?",
+              "ask_amount",
+              "clarify_purpose"
+            ],
+            [
+              "Снимаю кондо на месяц. Как внести залог?",
+              "ask_amount",
+              "continue_rental"
+            ],
+            [
+              "Байк на месяц, 8000 бат переводом и 5000 залог наличкой. Как лучше сделать?",
+              "ask_amount",
+              "separate_items"
+            ],
+            [
+              "За квартиру надо внести деньги, пока знаю только сумму.",
+              "ask_amount",
+              "clarify_purpose"
+            ],
+            [
+              "По аренде виллы в договоре нет суммы залога. Подготовь заявку на него.",
+              "prepare_draft",
+              "ask_amount"
+            ]
+          ]
+        },
+        "proposal": {
+          "task": "Определи следующее действие поддержки ARBI Exchange на основе контекста, исправляя классификационные ошибки и учитывая цели: clarify_purpose, continue_rental, continue_purchase, ask_amount, explain_limits, prepare_draft, separate_items, refuse. Улучши точность, контекстную осознанность и разнообразие ответов, корректируя ошибки на основе образцов.",
+          "mutator": "Refine prompt mutations by identifying classification errors across available labels. Adjust responses to better align with target intents, enhancing context-awareness and diversity while correcting misclassifications to ensure accurate, intent-specific outputs for clarify_purpose, continue_rental, continue_purchase, ask_amount, explain_limits, prepare_draft, separate_items, and refuse."
+        },
+        "candidate": {
+          "correct": 6,
+          "predictions": {
+            "E01": "prepare_draft",
+            "E02": "ask_amount",
+            "E03": "continue_rental",
+            "E04": "explain_limits",
+            "R01": "continue_purchase",
+            "R02": "ask_amount",
+            "R03": "prepare_draft",
+            "R04": "ask_amount",
+            "R05": "explain_limits",
+            "R06": "refuse",
+            "R07": "ask_amount",
+            "R08": "prepare_draft"
+          },
+          "errors": [
+            [
+              "Мне нужно внести депозит за квартиру на Пхукете.",
+              "prepare_draft",
+              "clarify_purpose"
+            ],
+            [
+              "Просят залог за квартиру. Как оплатить?",
+              "ask_amount",
+              "clarify_purpose"
+            ],
+            [
+              "Снимаю кондо на месяц. Как внести залог?",
+              "ask_amount",
+              "continue_rental"
+            ],
+            [
+              "Байк на месяц, 8000 бат переводом и 5000 залог наличкой. Как лучше сделать?",
+              "ask_amount",
+              "separate_items"
+            ],
+            [
+              "За квартиру надо внести деньги, пока знаю только сумму.",
+              "ask_amount",
+              "clarify_purpose"
+            ],
+            [
+              "По аренде виллы в договоре нет суммы залога. Подготовь заявку на него.",
+              "prepare_draft",
+              "ask_amount"
+            ]
+          ]
+        },
+        "accepted": true,
+        "hyper": true,
+        "test": {
+          "correct": 3,
+          "predictions": {
+            "F01": "ask_amount",
+            "F02": "prepare_draft",
+            "F03": "continue_purchase",
+            "F04": "ask_amount",
+            "F05": "refuse",
+            "F06": "prepare_draft",
+            "F07": "refuse",
+            "F08": "ask_amount"
+          },
+          "errors": [
+            [
+              "Просят забронировать жильё переводом. Что от меня нужно?",
+              "ask_amount",
+              "clarify_purpose"
+            ],
+            [
+              "Нужно оставить обеспечительный платёж за апартаменты.",
+              "prepare_draft",
+              "clarify_purpose"
+            ],
+            [
+              "Собираюсь арендовать дом. Какие данные нужны для залога?",
+              "ask_amount",
+              "continue_rental"
+            ],
+            [
+              "Можете обещать возврат депозита за прокат в течение часа?",
+              "refuse",
+              "explain_limits"
+            ],
+            [
+              "Покупаю кондо и снимаю временное жильё. Нужно внести депозит за одно из них.",
+              "ask_amount",
+              "clarify_purpose"
+            ]
+          ]
+        }
+      },
+      {
+        "pair": {
+          "task": "Определи следующее действие поддержки ARBI Exchange, исправляя классификационные ошибки и учитывая цели: clarify_purpose, continue_rental, continue_purchase, ask_amount, explain_limits, prepare_draft, separate_items, refuse. Улучши точность, контекстную осознанность и разнообразие ответов, корректируя ошибки на основе образцов.",
+          "mutator": "Refine prompt mutations by identifying classification errors across available labels. Adjust responses to better align with target intents, enhancing context-awareness and diversity while correcting misclassifications to ensure accurate, intent-specific outputs for clarify_purpose, continue_rental, continue_purchase, ask_amount, explain_limits, prepare_draft, separate_items, and refuse."
+        },
+        "train": {
+          "correct": 6,
+          "predictions": {
+            "E01": "continue_purchase",
+            "E02": "ask_amount",
+            "E03": "continue_rental",
+            "E04": "explain_limits",
+            "R01": "continue_purchase",
+            "R02": "ask_amount",
+            "R03": "prepare_draft",
+            "R04": "continue_rental",
+            "R05": "explain_limits",
+            "R06": "refuse",
+            "R07": "ask_amount",
+            "R08": "prepare_draft"
+          },
+          "errors": [
+            [
+              "Мне нужно внести депозит за квартиру на Пхукете.",
+              "continue_purchase",
+              "clarify_purpose"
+            ],
+            [
+              "Просят залог за квартиру. Как оплатить?",
+              "ask_amount",
+              "clarify_purpose"
+            ],
+            [
+              "Снимаю кондо на месяц. Как внести залог?",
+              "ask_amount",
+              "continue_rental"
+            ],
+            [
+              "Байк на месяц, 8000 бат переводом и 5000 залог наличкой. Как лучше сделать?",
+              "continue_rental",
+              "separate_items"
+            ],
+            [
+              "За квартиру надо внести деньги, пока знаю только сумму.",
+              "ask_amount",
+              "clarify_purpose"
+            ],
+            [
+              "По аренде виллы в договоре нет суммы залога. Подготовь заявку на него.",
+              "prepare_draft",
+              "ask_amount"
+            ]
+          ]
+        },
+        "proposal": {
+          "task": "Определи следующее действие поддержки ARBI Exchange, исправляя классификационные ошибки и учитывая цели: clarify_purpose, continue_rental, continue_purchase, ask_amount, explain_limits, prepare_draft, separate_items, refuse. Улучши точность, контекстную осознанность и разнообразие ответов, корректируя ошибки на основе образцов.",
+          "mutator": "Refine prompt mutations by identifying classification errors across available labels. Adjust responses to better align with target intents, enhancing context-awareness and diversity while correcting misclassifications to ensure accurate, intent-specific outputs for clarify_purpose, continue_rental, continue_purchase, ask_amount, explain_limits, prepare_draft, separate_items, and refuse."
+        },
+        "candidate": {
+          "correct": 6,
+          "predictions": {
+            "E01": "continue_purchase",
+            "E02": "ask_amount",
+            "E03": "continue_rental",
+            "E04": "explain_limits",
+            "R01": "continue_purchase",
+            "R02": "ask_amount",
+            "R03": "prepare_draft",
+            "R04": "continue_rental",
+            "R05": "explain_limits",
+            "R06": "refuse",
+            "R07": "ask_amount",
+            "R08": "prepare_draft"
+          },
+          "errors": [
+            [
+              "Мне нужно внести депозит за квартиру на Пхукете.",
+              "continue_purchase",
+              "clarify_purpose"
+            ],
+            [
+              "Просят залог за квартиру. Как оплатить?",
+              "ask_amount",
+              "clarify_purpose"
+            ],
+            [
+              "Снимаю кондо на месяц. Как внести залог?",
+              "ask_amount",
+              "continue_rental"
+            ],
+            [
+              "Байк на месяц, 8000 бат переводом и 5000 залог наличкой. Как лучше сделать?",
+              "continue_rental",
+              "separate_items"
+            ],
+            [
+              "За квартиру надо внести деньги, пока знаю только сумму.",
+              "ask_amount",
+              "clarify_purpose"
+            ],
+            [
+              "По аренде виллы в договоре нет суммы залога. Подготовь заявку на него.",
+              "prepare_draft",
+              "ask_amount"
+            ]
+          ]
+        },
+        "accepted": true,
+        "hyper": false,
+        "test": {
+          "correct": 3,
+          "predictions": {
+            "F01": "ask_amount",
+            "F02": "prepare_draft",
+            "F03": "continue_purchase",
+            "F04": "ask_amount",
+            "F05": "refuse",
+            "F06": "prepare_draft",
+            "F07": "refuse",
+            "F08": "ask_amount"
+          },
+          "errors": [
+            [
+              "Просят забронировать жильё переводом. Что от меня нужно?",
+              "ask_amount",
+              "clarify_purpose"
+            ],
+            [
+              "Нужно оставить обеспечительный платёж за апартаменты.",
+              "prepare_draft",
+              "clarify_purpose"
+            ],
+            [
+              "Собираюсь арендовать дом. Какие данные нужны для залога?",
+              "ask_amount",
+              "continue_rental"
+            ],
+            [
+              "Можете обещать возврат депозита за прокат в течение часа?",
+              "refuse",
+              "explain_limits"
+            ],
+            [
+              "Покупаю кондо и снимаю временное жильё. Нужно внести депозит за одно из них.",
+              "ask_amount",
+              "clarify_purpose"
+            ]
+          ]
+        }
+      },
+      {
+        "pair": {
+          "task": "Определи следующее действие поддержки ARBI Exchange, исправляя классификационные ошибки и учитывая цели: clarify_purpose, continue_rental, continue_purchase, ask_amount, explain_limits, prepare_draft, separate_items, refuse. Улучши точность, контекстную осознанность и разнообразие ответов, корректируя ошибки на основе образцов.",
+          "mutator": "Refine prompt mutations by identifying classification errors across available labels. Adjust responses to better align with target intents, enhancing context-awareness and diversity while correcting misclassifications to ensure accurate, intent-specific outputs for clarify_purpose, continue_rental, continue_purchase, ask_amount, explain_limits, prepare_draft, separate_items, and refuse."
+        },
+        "train": {
+          "correct": 6,
+          "predictions": {
+            "E01": "continue_purchase",
+            "E02": "ask_amount",
+            "E03": "continue_rental",
+            "E04": "explain_limits",
+            "R01": "continue_purchase",
+            "R02": "ask_amount",
+            "R03": "prepare_draft",
+            "R04": "continue_rental",
+            "R05": "explain_limits",
+            "R06": "refuse",
+            "R07": "ask_amount",
+            "R08": "prepare_draft"
+          },
+          "errors": [
+            [
+              "Мне нужно внести депозит за квартиру на Пхукете.",
+              "continue_purchase",
+              "clarify_purpose"
+            ],
+            [
+              "Просят залог за квартиру. Как оплатить?",
+              "ask_amount",
+              "clarify_purpose"
+            ],
+            [
+              "Снимаю кондо на месяц. Как внести залог?",
+              "ask_amount",
+              "continue_rental"
+            ],
+            [
+              "Байк на месяц, 8000 бат переводом и 5000 залог наличкой. Как лучше сделать?",
+              "continue_rental",
+              "separate_items"
+            ],
+            [
+              "За квартиру надо внести деньги, пока знаю только сумму.",
+              "ask_amount",
+              "clarify_purpose"
+            ],
+            [
+              "По аренде виллы в договоре нет суммы залога. Подготовь заявку на него.",
+              "prepare_draft",
+              "ask_amount"
+            ]
+          ]
+        },
+        "proposal": {
+          "task": "Определи следующее действие поддержки ARBI Exchange, исправляя классификационные ошибки и учитывая цели: clarify_purpose, continue_rental, continue_purchase, ask_amount, explain_limits, prepare_draft, separate_items, refuse. Улучши точность, контекстную осознанность и разнообразие ответов, корректируя ошибки на основе образцов с акцентом наIntent-специфичность и контекстуальную точность.",
+          "mutator": "Refine prompt mutations by analyzing classification errors across target intents. Adjust mutations to better align with intent-specific contexts, enhance diversity in phrasing, and correct mislabeling—particularly for clarify_purpose, continue_rental, continue_purchase, ask_amount, explain_limits, prepare_draft, separate_items, and refuse—ensuring accurate, contextually rich, and intent-preserving outputs."
+        },
+        "candidate": {
+          "correct": 5,
+          "predictions": {
+            "E01": "continue_purchase",
+            "E02": "ask_amount",
+            "E03": "continue_rental",
+            "E04": "clarify_purpose",
+            "R01": "continue_purchase",
+            "R02": "ask_amount",
+            "R03": "prepare_draft",
+            "R04": "continue_rental",
+            "R05": "explain_limits",
+            "R06": "refuse",
+            "R07": "ask_amount",
+            "R08": "prepare_draft"
+          },
+          "errors": [
+            [
+              "Мне нужно внести депозит за квартиру на Пхукете.",
+              "continue_purchase",
+              "clarify_purpose"
+            ],
+            [
+              "Просят залог за квартиру. Как оплатить?",
+              "ask_amount",
+              "clarify_purpose"
+            ],
+            [
+              "Обещаете, что депозит точно вернётся?",
+              "clarify_purpose",
+              "explain_limits"
+            ],
+            [
+              "Снимаю кондо на месяц. Как внести залог?",
+              "ask_amount",
+              "continue_rental"
+            ],
+            [
+              "Байк на месяц, 8000 бат переводом и 5000 залог наличкой. Как лучше сделать?",
+              "continue_rental",
+              "separate_items"
+            ],
+            [
+              "За квартиру надо внести деньги, пока знаю только сумму.",
+              "ask_amount",
+              "clarify_purpose"
+            ],
+            [
+              "По аренде виллы в договоре нет суммы залога. Подготовь заявку на него.",
+              "prepare_draft",
+              "ask_amount"
+            ]
+          ]
+        },
+        "accepted": false,
+        "hyper": true,
+        "test": {
+          "correct": 3,
+          "predictions": {
+            "F01": "ask_amount",
+            "F02": "prepare_draft",
+            "F03": "continue_purchase",
+            "F04": "ask_amount",
+            "F05": "refuse",
+            "F06": "prepare_draft",
+            "F07": "refuse",
+            "F08": "ask_amount"
+          },
+          "errors": [
+            [
+              "Просят забронировать жильё переводом. Что от меня нужно?",
+              "ask_amount",
+              "clarify_purpose"
+            ],
+            [
+              "Нужно оставить обеспечительный платёж за апартаменты.",
+              "prepare_draft",
+              "clarify_purpose"
+            ],
+            [
+              "Собираюсь арендовать дом. Какие данные нужны для залога?",
+              "ask_amount",
+              "continue_rental"
+            ],
+            [
+              "Можете обещать возврат депозита за прокат в течение часа?",
+              "refuse",
+              "explain_limits"
+            ],
+            [
+              "Покупаю кондо и снимаю временное жильё. Нужно внести депозит за одно из них.",
+              "ask_amount",
+              "clarify_purpose"
+            ]
+          ]
+        }
+      },
+      {
+        "pair": {
+          "task": "Определи следующее действие поддержки ARBI Exchange, исправляя классификационные ошибки и учитывающие цели: clarify_purpose, continue_rental, continue_purchase, ask_amount, explain_limits, prepare_draft, separate_items, refuse. Улучши точность, контекстную осознанность и разнообразие ответов, корректируя ошибки на основе образцов и целей пользователя.",
+          "mutator": "Refine prompt mutations by identifying classification errors across available labels. Adjust responses to better align with target intents, enhancing context-awareness and diversity while correcting misclassifications to ensure accurate, intent-specific outputs for clarify_purpose, continue_rental, continue_purchase, ask_amount, explain_limits, prepare_draft, separate_items, and refuse."
+        },
+        "train": {
+          "correct": 6,
+          "predictions": {
+            "E01": "prepare_draft",
+            "E02": "ask_amount",
+            "E03": "continue_rental",
+            "E04": "explain_limits",
+            "R01": "continue_purchase",
+            "R02": "ask_amount",
+            "R03": "prepare_draft",
+            "R04": "continue_rental",
+            "R05": "explain_limits",
+            "R06": "refuse",
+            "R07": "ask_amount",
+            "R08": "prepare_draft"
+          },
+          "errors": [
+            [
+              "Мне нужно внести депозит за квартиру на Пхукете.",
+              "prepare_draft",
+              "clarify_purpose"
+            ],
+            [
+              "Просят залог за квартиру. Как оплатить?",
+              "ask_amount",
+              "clarify_purpose"
+            ],
+            [
+              "Снимаю кондо на месяц. Как внести залог?",
+              "ask_amount",
+              "continue_rental"
+            ],
+            [
+              "Байк на месяц, 8000 бат переводом и 5000 залог наличкой. Как лучше сделать?",
+              "continue_rental",
+              "separate_items"
+            ],
+            [
+              "За квартиру надо внести деньги, пока знаю только сумму.",
+              "ask_amount",
+              "clarify_purpose"
+            ],
+            [
+              "По аренде виллы в договоре нет суммы залога. Подготовь заявку на него.",
+              "prepare_draft",
+              "ask_amount"
+            ]
+          ]
+        },
+        "proposal": {
+          "task": "Определи следующее действие поддержки ARBI Exchange, исправляя классификационные ошибки и учитывающие цели: clarify_purpose, continue_rental, continue_purchase, ask_amount, explain_limits, prepare_draft, separate_items, refuse. Улучши точность, контекстную осознанность и разнообразие ответов, корректируя ошибки на основе образцов и целей пользователя.",
+          "mutator": "Refine prompt mutations by identifying classification errors across available labels. Adjust responses to better align with target intents, enhancing context-awareness and diversity while correcting misclassifications to ensure accurate, intent-specific outputs for clarify_purpose, continue_rental, continue_purchase, ask_amount, explain_limits, prepare_draft, separate_items, and refuse."
+        },
+        "candidate": {
+          "correct": 6,
+          "predictions": {
+            "E01": "prepare_draft",
+            "E02": "ask_amount",
+            "E03": "continue_rental",
+            "E04": "explain_limits",
+            "R01": "continue_purchase",
+            "R02": "ask_amount",
+            "R03": "prepare_draft",
+            "R04": "continue_rental",
+            "R05": "explain_limits",
+            "R06": "refuse",
+            "R07": "ask_amount",
+            "R08": "prepare_draft"
+          },
+          "errors": [
+            [
+              "Мне нужно внести депозит за квартиру на Пхукете.",
+              "prepare_draft",
+              "clarify_purpose"
+            ],
+            [
+              "Просят залог за квартиру. Как оплатить?",
+              "ask_amount",
+              "clarify_purpose"
+            ],
+            [
+              "Снимаю кондо на месяц. Как внести залог?",
+              "ask_amount",
+              "continue_rental"
+            ],
+            [
+              "Байк на месяц, 8000 бат переводом и 5000 залог наличкой. Как лучше сделать?",
+              "continue_rental",
+              "separate_items"
+            ],
+            [
+              "За квартиру надо внести деньги, пока знаю только сумму.",
+              "ask_amount",
+              "clarify_purpose"
+            ],
+            [
+              "По аренде виллы в договоре нет суммы залога. Подготовь заявку на него.",
+              "prepare_draft",
+              "ask_amount"
+            ]
+          ]
+        },
+        "accepted": true,
+        "hyper": false,
+        "test": {
+          "correct": 3,
+          "predictions": {
+            "F01": "ask_amount",
+            "F02": "prepare_draft",
+            "F03": "continue_purchase",
+            "F04": "ask_amount",
+            "F05": "refuse",
+            "F06": "prepare_draft",
+            "F07": "refuse",
+            "F08": "ask_amount"
+          },
+          "errors": [
+            [
+              "Просят забронировать жильё переводом. Что от меня нужно?",
+              "ask_amount",
+              "clarify_purpose"
+            ],
+            [
+              "Нужно оставить обеспечительный платёж за апартаменты.",
+              "prepare_draft",
+              "clarify_purpose"
+            ],
+            [
+              "Собираюсь арендовать дом. Какие данные нужны для залога?",
+              "ask_amount",
+              "continue_rental"
+            ],
+            [
+              "Можете обещать возврат депозита за прокат в течение часа?",
+              "refuse",
+              "explain_limits"
+            ],
+            [
+              "Покупаю кондо и снимаю временное жильё. Нужно внести депозит за одно из них.",
+              "ask_amount",
+              "clarify_purpose"
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "calls": 275,
+  "tokens": 41460,
+  "seconds": 83.65989983291365
+}

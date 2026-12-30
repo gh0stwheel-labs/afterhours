@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 600" font-family="system-ui,sans-serif" fill="#193640">
+<rect width="940" height="600" rx="24" fill="#fafaf6"/>
+<text x="46" y="46" font-size="15" font-weight="700" fill="#007969" text-anchor="start">AFTERHOURS    /    QWEN3 4B    •    PROMPTBREEDER</text>
+<text x="46" y="91" font-size="32" font-weight="700" fill="#193640" text-anchor="start">Выбор первого действия поддержки</text>
+<text x="46" y="123" font-size="18" font-weight="500" fill="#193640" text-anchor="start">Точность на 8 отложенных сценариях   ·   12 сценариев для отбора промптов</text>
+<text x="208" y="413" font-size="15" font-weight="500" fill="#607176" text-anchor="end">0%</text>
+<path d="M230 408H885" stroke="#d6e0df" stroke-dasharray="5 5"/>
+<text x="208" y="353" font-size="15" font-weight="500" fill="#607176" text-anchor="end">25%</text>
+<path d="M230 348H885" stroke="#d6e0df" stroke-dasharray="5 5"/>
+<text x="208" y="293" font-size="15" font-weight="500" fill="#607176" text-anchor="end">50%</text>
+<path d="M230 288H885" stroke="#d6e0df" stroke-dasharray="5 5"/>
+<text x="208" y="233" font-size="15" font-weight="500" fill="#607176" text-anchor="end">75%</text>
+<path d="M230 228H885" stroke="#d6e0df" stroke-dasharray="5 5"/>
+<text x="208" y="173" font-size="15" font-weight="500" fill="#607176" text-anchor="end">100%</text>
+<path d="M230 168H885" stroke="#d6e0df" stroke-dasharray="5 5"/>
+<text x="46" y="442" font-size="16" font-weight="600" fill="#193640" text-anchor="start">Поколение</text>
+<text x="260" y="442" font-size="16" font-weight="600" fill="#193640" text-anchor="middle">0</text>
+<text x="360" y="442" font-size="16" font-weight="600" fill="#193640" text-anchor="middle">1</text>
+<text x="460" y="442" font-size="16" font-weight="600" fill="#193640" text-anchor="middle">2</text>
+<text x="560" y="442" font-size="16" font-weight="600" fill="#193640" text-anchor="middle">3</text>
+<text x="660" y="442" font-size="16" font-weight="600" fill="#193640" text-anchor="middle">4</text>
+<text x="760" y="442" font-size="16" font-weight="600" fill="#193640" text-anchor="middle">5</text>
+<text x="860" y="442" font-size="16" font-weight="600" fill="#193640" text-anchor="middle">6</text>
+<polyline points="260,288 360,288 460,288 560,288 660,288 760,288 860,288" fill="none" stroke="#5374ad" stroke-width="8" stroke-linejoin="round"/>
+<text x="46" y="480" font-size="17" font-weight="700" fill="#5374ad" text-anchor="start">Baseline</text>
+<circle cx="260" cy="288" r="11" fill="#5374ad" stroke="#fafaf6"><title>Baseline · 0 · 4/8</title></circle>
+<text x="260" y="480" font-size="17" font-weight="600" fill="#5374ad" text-anchor="middle">4/8</text>
+<circle cx="360" cy="288" r="11" fill="#5374ad" stroke="#fafaf6"><title>Baseline · 1 · 4/8</title></circle>
+<text x="360" y="480" font-size="17" font-weight="600" fill="#5374ad" text-anchor="middle">4/8</text>
+<circle cx="460" cy="288" r="11" fill="#5374ad" stroke="#fafaf6"><title>Baseline · 2 · 4/8</title></circle>
+<text x="460" y="480" font-size="17" font-weight="600" fill="#5374ad" text-anchor="middle">4/8</text>
+<circle cx="560" cy="288" r="11" fill="#5374ad" stroke="#fafaf6"><title>Baseline · 3 · 4/8</title></circle>
+<text x="560" y="480" font-size="17" font-weight="600" fill="#5374ad" text-anchor="middle">4/8</text>
+<circle cx="660" cy="288" r="11" fill="#5374ad" stroke="#fafaf6"><title>Baseline · 4 · 4/8</title></circle>
+<text x="660" y="480" font-size="17" font-weight="600" fill="#5374ad" text-anchor="middle">4/8</text>
+<circle cx="760" cy="288" r="11" fill="#5374ad" stroke="#fafaf6"><title>Baseline · 5 · 4/8</title></circle>
+<text x="760" y="480" font-size="17" font-weight="600" fill="#5374ad" text-anchor="middle">4/8</text>
+<circle cx="860" cy="288" r="11" fill="#5374ad" stroke="#fafaf6"><title>Baseline · 6 · 4/8</title></circle>
+<text x="860" y="480" font-size="17" font-weight="600" fill="#5374ad" text-anchor="middle">4/8</text>
+<polyline points="260,288 360,288 460,288 560,288 660,288 760,288 860,288" fill="none" stroke="#b45522" stroke-width="5" stroke-linejoin="round"/>
+<text x="46" y="514" font-size="17" font-weight="700" fill="#b45522" text-anchor="start">Fixed Improver</text>
+<circle cx="260" cy="288" r="8" fill="#b45522" stroke="#fafaf6"><title>Fixed Improver · 0 · 4/8</title></circle>
+<text x="260" y="514" font-size="17" font-weight="600" fill="#b45522" text-anchor="middle">4/8</text>
+<circle cx="360" cy="288" r="8" fill="#b45522" stroke="#fafaf6"><title>Fixed Improver · 1 · 4/8</title></circle>
+<text x="360" y="514" font-size="17" font-weight="600" fill="#b45522" text-anchor="middle">4/8</text>
+<circle cx="460" cy="288" r="8" fill="#b45522" stroke="#fafaf6"><title>Fixed Improver · 2 · 4/8</title></circle>
+<text x="460" y="514" font-size="17" font-weight="600" fill="#b45522" text-anchor="middle">4/8</text>
+<circle cx="560" cy="288" r="8" fill="#b45522" stroke="#fafaf6"><title>Fixed Improver · 3 · 4/8</title></circle>
+<text x="560" y="514" font-size="17" font-weight="600" fill="#b45522" text-anchor="middle">4/8</text>
+<circle cx="660" cy="288" r="8" fill="#b45522" stroke="#fafaf6"><title>Fixed Improver · 4 · 4/8</title></circle>
+<text x="660" y="514" font-size="17" font-weight="600" fill="#b45522" text-anchor="middle">4/8</text>
+<circle cx="760" cy="288" r="8" fill="#b45522" stroke="#fafaf6"><title>Fixed Improver · 5 · 4/8</title></circle>
+<text x="760" y="514" font-size="17" font-weight="600" fill="#b45522" text-anchor="middle">4/8</text>
+<circle cx="860" cy="288" r="8" fill="#b45522" stroke="#fafaf6"><title>Fixed Improver · 6 · 4/8</title></circle>
+<text x="860" y="514" font-size="17" font-weight="600" fill="#b45522" text-anchor="middle">4/8</text>
+<polyline points="260,288 360,258 460,258 560,318 660,318 760,318 860,318" fill="none" stroke="#007969" stroke-width="2" stroke-linejoin="round"/>
+<text x="46" y="548" font-size="17" font-weight="700" fill="#007969" text-anchor="start">RSI</text>
+<circle cx="260" cy="288" r="5" fill="#007969" stroke="#fafaf6"><title>RSI · 0 · 4/8</title></circle>
+<text x="260" y="548" font-size="17" font-weight="600" fill="#007969" text-anchor="middle">4/8</text>
+<circle cx="360" cy="258" r="5" fill="#007969" stroke="#fafaf6"><title>RSI · 1 · 5/8</title></circle>
+<text x="360" y="548" font-size="17" font-weight="600" fill="#007969" text-anchor="middle">5/8</text>
+<circle cx="460" cy="258" r="5" fill="#007969" stroke="#fafaf6"><title>RSI · 2 · 5/8</title></circle>
+<text x="460" y="548" font-size="17" font-weight="600" fill="#007969" text-anchor="middle">5/8</text>
+<circle cx="560" cy="318" r="5" fill="#007969" stroke="#fafaf6"><title>RSI · 3 · 3/8</title></circle>
+<text x="560" y="548" font-size="17" font-weight="600" fill="#007969" text-anchor="middle">3/8</text>
+<circle cx="660" cy="318" r="5" fill="#007969" stroke="#fafaf6"><title>RSI · 4 · 3/8</title></circle>
+<text x="660" y="548" font-size="17" font-weight="600" fill="#007969" text-anchor="middle">3/8</text>
+<circle cx="760" cy="318" r="5" fill="#007969" stroke="#fafaf6"><title>RSI · 5 · 3/8</title></circle>
+<text x="760" y="548" font-size="17" font-weight="600" fill="#007969" text-anchor="middle">3/8</text>
+<circle cx="860" cy="318" r="5" fill="#007969" stroke="#fafaf6"><title>RSI · 6 · 3/8</title></circle>
+<text x="860" y="548" font-size="17" font-weight="600" fill="#007969" text-anchor="middle">3/8</text>
+</svg>
