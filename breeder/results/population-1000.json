@@ -1,0 +1,51 @@
+{
+  "seed": 1000,
+  "planned_seeds": 10,
+  "cases": 48,
+  "population": 10,
+  "correct": {
+    "0": {
+      "fixed": 24,
+      "rsi": 24
+    },
+    "5": {
+      "fixed": 25,
+      "rsi": 20
+    },
+    "10": {
+      "fixed": 25,
+      "rsi": 20
+    },
+    "15": {
+      "fixed": 25,
+      "rsi": 20
+    },
+    "20": {
+      "fixed": 25,
+      "rsi": 35
+    }
+  },
+  "final": {
+    "both": 23,
+    "rsi_only": 12,
+    "fixed_only": 2,
+    "neither": 11
+  },
+  "usage": {
+    "shared": {
+      "calls": 209,
+      "tokens": 31333,
+      "meta": 0
+    },
+    "fixed": {
+      "calls": 2300,
+      "tokens": 350693,
+      "meta": 0
+    },
+    "rsi": {
+      "calls": 2390,
+      "tokens": 376578,
+      "meta": 13661
+    }
+  }
+}
