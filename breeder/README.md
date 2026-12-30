@@ -2,6 +2,22 @@
 
 We use [Dylan Banarse’s Promptbreeder](https://github.com/dylski/promptbreeder) under the [MIT license](LICENSE). The paired task and mutation instructions, hypermutation template and binary tournament are adapted from [mutator.py](https://github.com/dylski/promptbreeder/blob/main/mutator.py) and [ga.py](https://github.com/dylski/promptbreeder/blob/main/ga.py). See [Fernando et al.](https://arxiv.org/abs/2309.16797) for the original method.
 
+## Population study
+
+**Preliminary · seed 1000 only.** The [first paired run](results/population-1000.json) ended at 35/48 for RSI and 25/48 for Fixed. Across the 48 English messages both were correct on 23, only RSI on 12, only Fixed on two, and neither on 11. The primary endpoint is generation 20. We will report the paired distribution across ten seeds separately.
+
+The population experiment runs locally. Each generation randomly pairs ten candidates into five tournaments. The winner by training accuracy survives and proposes a child. Some proposals combine rules from both parents. Only RSI may mutate and inherit the editor. Twelve cases provide error feedback. Eight separate validation cases rank the best policy so far, with training accuracy breaking ties. Exact ties preserve the incumbent.
+
+After selection, we score the saved policies at generations 0, 5, 10, 15 and 20. The same 48 private cases were used for previous controls, so this measures performance on a familiar benchmark. The earlier studies below used the eight validation cases for testing instead.
+
+| Seed 1000 | Local model calls | Total tokens | Included editor rewrites (tokens) |
+| --- | ---: | ---: | ---: |
+| Shared initialization | 209 | 31,333 | 0 |
+| Fixed | 2,300 | 350,693 | 0 |
+| RSI | 2,390 | 376,578 | 13,661 |
+
+The arms have equal call and token ceilings per paired cycle. Totals include evaluation. Shared initialization is counted once. The public data contains aggregate counts only.
+
 ## Reproduce locally
 
 Use Python 3.12 with the standard library. From the repository root, set QWEN_SERVER and QWEN_WEIGHTS in a local .env as in [the model setup](../docs/qwen.md). Keep the existing cycle limits. The pilot reads just those paths and five integer limits. It starts a private single-slot loopback llama.cpp server on port 18439 and shuts it down after the run. No provider credentials, database or telemetry needed.

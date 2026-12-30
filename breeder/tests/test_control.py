@@ -43,3 +43,23 @@ def test_published_recordings():
                 sum(r["answers"][lang][arm] == r["expected"] for r in data["cases"])
                 == counts["pilot"]
             )
+
+
+def test_first_population_seed():
+    from pathlib import Path
+
+    record = json.loads(Path("breeder/results/population-1000.json").read_text())
+    page = json.loads(
+        Path("site/recordings.js")
+        .read_text()
+        .removeprefix("const study = ")
+        .strip()
+        .removesuffix(";")
+    )
+    assert page["population"] == record
+    assert record["seed"] == 1000 and record["cases"] == 48
+    assert list(record["correct"]) == ["0", "5", "10", "15", "20"]
+    final = record["final"]
+    assert sum(final.values()) == record["cases"]
+    for arm in ("fixed", "rsi"):
+        assert final["both"] + final[arm + "_only"] == record["correct"]["20"][arm]
