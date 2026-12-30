@@ -8,7 +8,9 @@ A Russian-language support agent that can edit its procedural memory and the str
 
 [Experiment and reproduction guide](breeder/README.md) · [Measured learning curves](site/promptbreeder.svg)
 
-Six rounds of first-action routing on Qwen3 4B. RSI reached 5/8 on held-out scenarios in rounds 1 and 2, finishing at 3/8 against 4/8 for both controls. One pilot, eight public test cases, no sustained advantage. The offline experiment runs independently of the full support stack below.
+**10 paired seeds × 12 generations** · Both optimizers finished at 46.25% against a 50% baseline. RSI won four pairs and lost four, with two ties. [Learning curves](site/qwen-generations.svg) · [Per-seed comparison](site/qwen-seeds.svg) · [Data](breeder/results/series-01.json)
+
+**Initial pilot** · Six rounds of first-action routing on Qwen3 4B. RSI reached 5/8 on held-out scenarios in rounds 1 and 2, finishing at 3/8 against 4/8 for both controls. One pilot, eight public test cases, no sustained advantage. The offline experiment runs independently of the full support stack below.
 
 ## Original support workflow
 

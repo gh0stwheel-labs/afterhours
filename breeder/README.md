@@ -43,3 +43,26 @@ The run took 83.65989983291365 seconds on the experiment timer including server 
 ```sh
 python3 -m breeder.audit breeder/results/pilot-01
 ```
+
+## Series 01 · 10 paired seeds, 12 generations
+
+[Summary and per-seed predictions](results/series-01.json) · [Mean learning curves](../site/qwen-generations.svg) · [Paired endpoints](../site/qwen-seeds.svg)
+
+The primary endpoint was the paired difference in held-out first-action accuracy at generation 12. Both arms finished with 37 correct decisions in 80 evaluations (46.25%). The starting policy scored 4/8 (50%). RSI won 4 pairs, tied 2 and lost 4. The exact two-sided sign test on the 8 non-tied pairs gives p = 1. This does not establish equivalence. The same eight public test cases recur across seeds, so the experiment measures sensitivity to optimization randomness on these cases.
+
+On the 12 selection cases across 10 seeds, Fixed finished at 40/120 and RSI at 54/120. RSI adopted 22 changed mutation instructions out of 60 proposals including neutral moves. Test accuracy fell relative to the preceding generation in 15 of 120 RSI transitions and 5 of 120 Fixed transitions.
+
+| Arm | Model calls | Exact classification cache hits | Tokens including cached prompt tokens | Direct meta tokens |
+| --- | ---: | ---: | ---: | ---: |
+| Fixed | 1448 | 1272 | 213891 | 0 |
+| RSI | 2112 | 668 | 379689 | 26084 |
+
+The series protocol was committed as c2015d7. Base seeds run from 1000 through 10000 in steps of 1000. Each edit uses the base seed plus the generation number. Within a pair the execution order alternates across seeds. Each arm runs in its own cycle with the same limits and 12 proposals. Inference costs vary with prompt length, repeated classification requests and six additional RSI edits. Each arm reuses greedy classification outputs only within its own cycle, keyed by the entire request. Each arm freezes its full selection history before testing. The earlier six-round pilot is excluded.
+
+Run from the project root with the same local configuration as the pilot. The first command resumes matching local logs under reports/series-01. The second checks the recorded requests, answers, selection history and totals. Local raw logs stay outside version control. The third renders the charts from the saved summary alone.
+
+```sh
+python3 -m breeder.series
+python3 -m breeder.analyze reports/series-01 breeder/results/series-01.json
+python3 -m breeder.plots breeder/results/series-01.json
+```

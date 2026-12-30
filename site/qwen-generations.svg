@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 640" font-family="system-ui,sans-serif">
+<rect width="1080" height="640" rx="24" fill="#fafbf8"/>
+<text x="50" y="48" text-anchor="start" font-size="16" font-weight="700" fill="#007868">AFTERHOURS    /    QWEN3 4B     •     PROMPTBREEDER     /     10 SEEDS</text>
+<text x="50" y="98" text-anchor="start" font-size="34" font-weight="700" fill="#142e39">Точность по поколениям</text>
+<text x="50" y="134" text-anchor="start" font-size="19" font-weight="500" fill="#536975">Среднее по 10 запускам на тех же 8 тестовых задачах. Каждая точка — 80 решений.</text>
+<text x="86" y="452.0" text-anchor="end" font-size="16" font-weight="500" fill="#536975">0%</text>
+<path d="M100 446.0L1024 446.0" fill="none" stroke="#dae2e3" stroke-width="1" stroke-dasharray="none"/>
+<text x="86" y="387.0" text-anchor="end" font-size="16" font-weight="500" fill="#536975">25%</text>
+<path d="M100 381.0L1024 381.0" fill="none" stroke="#dae2e3" stroke-width="1" stroke-dasharray="none"/>
+<text x="86" y="322.0" text-anchor="end" font-size="16" font-weight="500" fill="#536975">50%</text>
+<path d="M100 316.0L1024 316.0" fill="none" stroke="#dae2e3" stroke-width="1" stroke-dasharray="none"/>
+<text x="86" y="257.0" text-anchor="end" font-size="16" font-weight="500" fill="#536975">75%</text>
+<path d="M100 251.0L1024 251.0" fill="none" stroke="#dae2e3" stroke-width="1" stroke-dasharray="none"/>
+<text x="86" y="192.0" text-anchor="end" font-size="16" font-weight="500" fill="#536975">100%</text>
+<path d="M100 186.0L1024 186.0" fill="none" stroke="#dae2e3" stroke-width="1" stroke-dasharray="none"/>
+<path d="M100 316.0L1024 316.0" fill="none" stroke="#5779ae" stroke-width="2" stroke-dasharray="7 6"/>
+<text x="110" y="479" text-anchor="middle" font-size="17" font-weight="500" fill="#142e39">0</text>
+<text x="185" y="479" text-anchor="middle" font-size="17" font-weight="500" fill="#142e39">1</text>
+<text x="260" y="479" text-anchor="middle" font-size="17" font-weight="500" fill="#142e39">2</text>
+<text x="335" y="479" text-anchor="middle" font-size="17" font-weight="500" fill="#142e39">3</text>
+<text x="410" y="479" text-anchor="middle" font-size="17" font-weight="500" fill="#142e39">4</text>
+<text x="485" y="479" text-anchor="middle" font-size="17" font-weight="500" fill="#142e39">5</text>
+<text x="560" y="479" text-anchor="middle" font-size="17" font-weight="500" fill="#142e39">6</text>
+<text x="635" y="479" text-anchor="middle" font-size="17" font-weight="500" fill="#142e39">7</text>
+<text x="710" y="479" text-anchor="middle" font-size="17" font-weight="500" fill="#142e39">8</text>
+<text x="785" y="479" text-anchor="middle" font-size="17" font-weight="500" fill="#142e39">9</text>
+<text x="860" y="479" text-anchor="middle" font-size="17" font-weight="500" fill="#142e39">10</text>
+<text x="935" y="479" text-anchor="middle" font-size="17" font-weight="500" fill="#142e39">11</text>
+<text x="1010" y="479" text-anchor="middle" font-size="17" font-weight="500" fill="#142e39">12</text>
+<text x="110" y="163" text-anchor="start" font-size="16" font-weight="700" fill="#5779ae">Baseline   50%</text>
+<text x="48" y="515" text-anchor="middle" font-size="16" font-weight="500" fill="#b85827">Fixed</text>
+<text x="48" y="549" text-anchor="middle" font-size="16" font-weight="500" fill="#007868">RSI</text>
+<circle cx="110" cy="316.0" r="7" fill="#b85827"><title>fixed · 0 · 50%</title></circle>
+<text x="110" y="515" text-anchor="middle" font-size="16" font-weight="700" fill="#b85827">50</text>
+<path d="M110 316.0L185 319.25" fill="none" stroke="#b85827" stroke-width="3" stroke-dasharray="none"/>
+<circle cx="185" cy="319.25" r="7" fill="#b85827"><title>fixed · 1 · 48.75%</title></circle>
+<text x="185" y="515" text-anchor="middle" font-size="16" font-weight="700" fill="#b85827">48.75</text>
+<path d="M185 319.25L260 322.5" fill="none" stroke="#b85827" stroke-width="3" stroke-dasharray="none"/>
+<circle cx="260" cy="322.5" r="7" fill="#b85827"><title>fixed · 2 · 47.5%</title></circle>
+<text x="260" y="515" text-anchor="middle" font-size="16" font-weight="700" fill="#b85827">47.5</text>
+<path d="M260 322.5L335 325.75" fill="none" stroke="#b85827" stroke-width="3" stroke-dasharray="none"/>
+<circle cx="335" cy="325.75" r="7" fill="#b85827"><title>fixed · 3 · 46.25%</title></circle>
+<text x="335" y="515" text-anchor="middle" font-size="16" font-weight="700" fill="#b85827">46.25</text>
+<path d="M335 325.75L410 325.75" fill="none" stroke="#b85827" stroke-width="3" stroke-dasharray="none"/>
+<circle cx="410" cy="325.75" r="7" fill="#b85827"><title>fixed · 4 · 46.25%</title></circle>
+<text x="410" y="515" text-anchor="middle" font-size="16" font-weight="700" fill="#b85827">46.25</text>
+<path d="M410 325.75L485 322.5" fill="none" stroke="#b85827" stroke-width="3" stroke-dasharray="none"/>
+<circle cx="485" cy="322.5" r="7" fill="#b85827"><title>fixed · 5 · 47.5%</title></circle>
+<text x="485" y="515" text-anchor="middle" font-size="16" font-weight="700" fill="#b85827">47.5</text>
+<path d="M485 322.5L560 325.75" fill="none" stroke="#b85827" stroke-width="3" stroke-dasharray="none"/>
+<circle cx="560" cy="325.75" r="7" fill="#b85827"><title>fixed · 6 · 46.25%</title></circle>
+<text x="560" y="515" text-anchor="middle" font-size="16" font-weight="700" fill="#b85827">46.25</text>
+<path d="M560 325.75L635 325.75" fill="none" stroke="#b85827" stroke-width="3" stroke-dasharray="none"/>
+<circle cx="635" cy="325.75" r="7" fill="#b85827"><title>fixed · 7 · 46.25%</title></circle>
+<text x="635" y="515" text-anchor="middle" font-size="16" font-weight="700" fill="#b85827">46.25</text>
+<path d="M635 325.75L710 325.75" fill="none" stroke="#b85827" stroke-width="3" stroke-dasharray="none"/>
+<circle cx="710" cy="325.75" r="7" fill="#b85827"><title>fixed · 8 · 46.25%</title></circle>
+<text x="710" y="515" text-anchor="middle" font-size="16" font-weight="700" fill="#b85827">46.25</text>
+<path d="M710 325.75L785 325.75" fill="none" stroke="#b85827" stroke-width="3" stroke-dasharray="none"/>
+<circle cx="785" cy="325.75" r="7" fill="#b85827"><title>fixed · 9 · 46.25%</title></circle>
+<text x="785" y="515" text-anchor="middle" font-size="16" font-weight="700" fill="#b85827">46.25</text>
+<path d="M785 325.75L860 325.75" fill="none" stroke="#b85827" stroke-width="3" stroke-dasharray="none"/>
+<circle cx="860" cy="325.75" r="7" fill="#b85827"><title>fixed · 10 · 46.25%</title></circle>
+<text x="860" y="515" text-anchor="middle" font-size="16" font-weight="700" fill="#b85827">46.25</text>
+<path d="M860 325.75L935 325.75" fill="none" stroke="#b85827" stroke-width="3" stroke-dasharray="none"/>
+<circle cx="935" cy="325.75" r="7" fill="#b85827"><title>fixed · 11 · 46.25%</title></circle>
+<text x="935" y="515" text-anchor="middle" font-size="16" font-weight="700" fill="#b85827">46.25</text>
+<path d="M935 325.75L1010 325.75" fill="none" stroke="#b85827" stroke-width="3" stroke-dasharray="none"/>
+<circle cx="1010" cy="325.75" r="7" fill="#b85827"><title>fixed · 12 · 46.25%</title></circle>
+<text x="1010" y="515" text-anchor="middle" font-size="16" font-weight="700" fill="#b85827">46.25</text>
+<circle cx="110" cy="316.0" r="4" fill="#007868"><title>rsi · 0 · 50%</title></circle>
+<text x="110" y="549" text-anchor="middle" font-size="16" font-weight="700" fill="#007868">50</text>
+<path d="M110 316.0L185 338.75" fill="none" stroke="#007868" stroke-width="3" stroke-dasharray="none"/>
+<circle cx="185" cy="338.75" r="4" fill="#007868"><title>rsi · 1 · 41.25%</title></circle>
+<text x="185" y="549" text-anchor="middle" font-size="16" font-weight="700" fill="#007868">41.25</text>
+<path d="M185 338.75L260 345.25" fill="none" stroke="#007868" stroke-width="3" stroke-dasharray="none"/>
+<circle cx="260" cy="345.25" r="4" fill="#007868"><title>rsi · 2 · 38.75%</title></circle>
+<text x="260" y="549" text-anchor="middle" font-size="16" font-weight="700" fill="#007868">38.75</text>
+<path d="M260 345.25L335 358.25" fill="none" stroke="#007868" stroke-width="3" stroke-dasharray="none"/>
+<circle cx="335" cy="358.25" r="4" fill="#007868"><title>rsi · 3 · 33.75%</title></circle>
+<text x="335" y="549" text-anchor="middle" font-size="16" font-weight="700" fill="#007868">33.75</text>
+<path d="M335 358.25L410 351.75" fill="none" stroke="#007868" stroke-width="3" stroke-dasharray="none"/>
+<circle cx="410" cy="351.75" r="4" fill="#007868"><title>rsi · 4 · 36.25%</title></circle>
+<text x="410" y="549" text-anchor="middle" font-size="16" font-weight="700" fill="#007868">36.25</text>
+<path d="M410 351.75L485 351.75" fill="none" stroke="#007868" stroke-width="3" stroke-dasharray="none"/>
+<circle cx="485" cy="351.75" r="4" fill="#007868"><title>rsi · 5 · 36.25%</title></circle>
+<text x="485" y="549" text-anchor="middle" font-size="16" font-weight="700" fill="#007868">36.25</text>
+<path d="M485 351.75L560 348.5" fill="none" stroke="#007868" stroke-width="3" stroke-dasharray="none"/>
+<circle cx="560" cy="348.5" r="4" fill="#007868"><title>rsi · 6 · 37.5%</title></circle>
+<text x="560" y="549" text-anchor="middle" font-size="16" font-weight="700" fill="#007868">37.5</text>
+<path d="M560 348.5L635 345.25" fill="none" stroke="#007868" stroke-width="3" stroke-dasharray="none"/>
+<circle cx="635" cy="345.25" r="4" fill="#007868"><title>rsi · 7 · 38.75%</title></circle>
+<text x="635" y="549" text-anchor="middle" font-size="16" font-weight="700" fill="#007868">38.75</text>
+<path d="M635 345.25L710 335.5" fill="none" stroke="#007868" stroke-width="3" stroke-dasharray="none"/>
+<circle cx="710" cy="335.5" r="4" fill="#007868"><title>rsi · 8 · 42.5%</title></circle>
+<text x="710" y="549" text-anchor="middle" font-size="16" font-weight="700" fill="#007868">42.5</text>
+<path d="M710 335.5L785 338.75" fill="none" stroke="#007868" stroke-width="3" stroke-dasharray="none"/>
+<circle cx="785" cy="338.75" r="4" fill="#007868"><title>rsi · 9 · 41.25%</title></circle>
+<text x="785" y="549" text-anchor="middle" font-size="16" font-weight="700" fill="#007868">41.25</text>
+<path d="M785 338.75L860 332.25" fill="none" stroke="#007868" stroke-width="3" stroke-dasharray="none"/>
+<circle cx="860" cy="332.25" r="4" fill="#007868"><title>rsi · 10 · 43.75%</title></circle>
+<text x="860" y="549" text-anchor="middle" font-size="16" font-weight="700" fill="#007868">43.75</text>
+<path d="M860 332.25L935 338.75" fill="none" stroke="#007868" stroke-width="3" stroke-dasharray="none"/>
+<circle cx="935" cy="338.75" r="4" fill="#007868"><title>rsi · 11 · 41.25%</title></circle>
+<text x="935" y="549" text-anchor="middle" font-size="16" font-weight="700" fill="#007868">41.25</text>
+<path d="M935 338.75L1010 325.75" fill="none" stroke="#007868" stroke-width="3" stroke-dasharray="none"/>
+<circle cx="1010" cy="325.75" r="4" fill="#007868"><title>rsi · 12 · 46.25%</title></circle>
+<text x="1010" y="549" text-anchor="middle" font-size="16" font-weight="700" fill="#007868">46.25</text>
+<text x="50" y="606" text-anchor="start" font-size="17" font-weight="500" fill="#536975">По горизонтали — поколение. В таблице указана точность в процентах.</text>
+</svg>

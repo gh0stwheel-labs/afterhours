@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 640" font-family="system-ui,sans-serif">
+<rect width="1080" height="640" rx="24" fill="#fafbf8"/>
+<text x="50" y="48" text-anchor="start" font-size="16" font-weight="700" fill="#007868">AFTERHOURS    /    QWEN3 4B     •     PROMPTBREEDER     /     10 SEEDS</text>
+<text x="50" y="98" text-anchor="start" font-size="34" font-weight="700" fill="#142e39">RSI и Fixed на последнем поколении</text>
+<text x="50" y="134" text-anchor="start" font-size="19" font-weight="500" fill="#536975">Каждая строка — один seed. Разница в числе верных ответов на 8 задачах.</text>
+<text x="106" y="179" text-anchor="middle" font-size="16" font-weight="500" fill="#536975">Seed</text>
+<text x="229" y="179" text-anchor="middle" font-size="16" font-weight="500" fill="#b85827">Fixed</text>
+<text x="323" y="179" text-anchor="middle" font-size="16" font-weight="500" fill="#007868">RSI</text>
+<text x="711" y="179" text-anchor="middle" font-size="16" font-weight="500" fill="#536975">RSI − Fixed</text>
+<text x="106" y="216" text-anchor="middle" font-size="17" font-weight="500" fill="#142e39">1000</text>
+<text x="229" y="216" text-anchor="middle" font-size="18" font-weight="500" fill="#b85827">4/8</text>
+<text x="323" y="216" text-anchor="middle" font-size="18" font-weight="500" fill="#007868">3/8</text>
+<path d="M422 210L1000 210" fill="none" stroke="#dae2e3" stroke-width="1" stroke-dasharray="none"/>
+<path d="M711 210L589.0 210" fill="none" stroke="#b85827" stroke-width="14" stroke-dasharray="none"/>
+<text x="577.0" y="216" text-anchor="end" font-size="17" font-weight="700" fill="#b85827">-1</text>
+<text x="106" y="252" text-anchor="middle" font-size="17" font-weight="500" fill="#142e39">2000</text>
+<text x="229" y="252" text-anchor="middle" font-size="18" font-weight="500" fill="#b85827">4/8</text>
+<text x="323" y="252" text-anchor="middle" font-size="18" font-weight="500" fill="#007868">6/8</text>
+<path d="M422 246L1000 246" fill="none" stroke="#dae2e3" stroke-width="1" stroke-dasharray="none"/>
+<path d="M711 246L955.0 246" fill="none" stroke="#007868" stroke-width="14" stroke-dasharray="none"/>
+<text x="967.0" y="252" text-anchor="start" font-size="17" font-weight="700" fill="#007868">+2</text>
+<text x="106" y="288" text-anchor="middle" font-size="17" font-weight="500" fill="#142e39">3000</text>
+<text x="229" y="288" text-anchor="middle" font-size="18" font-weight="500" fill="#b85827">4/8</text>
+<text x="323" y="288" text-anchor="middle" font-size="18" font-weight="500" fill="#007868">4/8</text>
+<path d="M422 282L1000 282" fill="none" stroke="#dae2e3" stroke-width="1" stroke-dasharray="none"/>
+<path d="M711 282L711.0 282" fill="none" stroke="#536975" stroke-width="14" stroke-dasharray="none"/>
+<text x="723.0" y="288" text-anchor="start" font-size="17" font-weight="700" fill="#536975">0</text>
+<text x="106" y="324" text-anchor="middle" font-size="17" font-weight="500" fill="#142e39">4000</text>
+<text x="229" y="324" text-anchor="middle" font-size="18" font-weight="500" fill="#b85827">4/8</text>
+<text x="323" y="324" text-anchor="middle" font-size="18" font-weight="500" fill="#007868">2/8</text>
+<path d="M422 318L1000 318" fill="none" stroke="#dae2e3" stroke-width="1" stroke-dasharray="none"/>
+<path d="M711 318L467.0 318" fill="none" stroke="#b85827" stroke-width="14" stroke-dasharray="none"/>
+<text x="455.0" y="324" text-anchor="end" font-size="17" font-weight="700" fill="#b85827">-2</text>
+<text x="106" y="360" text-anchor="middle" font-size="17" font-weight="500" fill="#142e39">5000</text>
+<text x="229" y="360" text-anchor="middle" font-size="18" font-weight="500" fill="#b85827">4/8</text>
+<text x="323" y="360" text-anchor="middle" font-size="18" font-weight="500" fill="#007868">3/8</text>
+<path d="M422 354L1000 354" fill="none" stroke="#dae2e3" stroke-width="1" stroke-dasharray="none"/>
+<path d="M711 354L589.0 354" fill="none" stroke="#b85827" stroke-width="14" stroke-dasharray="none"/>
+<text x="577.0" y="360" text-anchor="end" font-size="17" font-weight="700" fill="#b85827">-1</text>
+<text x="106" y="396" text-anchor="middle" font-size="17" font-weight="500" fill="#142e39">6000</text>
+<text x="229" y="396" text-anchor="middle" font-size="18" font-weight="500" fill="#b85827">4/8</text>
+<text x="323" y="396" text-anchor="middle" font-size="18" font-weight="500" fill="#007868">5/8</text>
+<path d="M422 390L1000 390" fill="none" stroke="#dae2e3" stroke-width="1" stroke-dasharray="none"/>
+<path d="M711 390L833.0 390" fill="none" stroke="#007868" stroke-width="14" stroke-dasharray="none"/>
+<text x="845.0" y="396" text-anchor="start" font-size="17" font-weight="700" fill="#007868">+1</text>
+<text x="106" y="432" text-anchor="middle" font-size="17" font-weight="500" fill="#142e39">7000</text>
+<text x="229" y="432" text-anchor="middle" font-size="18" font-weight="500" fill="#b85827">3/8</text>
+<text x="323" y="432" text-anchor="middle" font-size="18" font-weight="500" fill="#007868">4/8</text>
+<path d="M422 426L1000 426" fill="none" stroke="#dae2e3" stroke-width="1" stroke-dasharray="none"/>
+<path d="M711 426L833.0 426" fill="none" stroke="#007868" stroke-width="14" stroke-dasharray="none"/>
+<text x="845.0" y="432" text-anchor="start" font-size="17" font-weight="700" fill="#007868">+1</text>
+<text x="106" y="468" text-anchor="middle" font-size="17" font-weight="500" fill="#142e39">8000</text>
+<text x="229" y="468" text-anchor="middle" font-size="18" font-weight="500" fill="#b85827">3/8</text>
+<text x="323" y="468" text-anchor="middle" font-size="18" font-weight="500" fill="#007868">3/8</text>
+<path d="M422 462L1000 462" fill="none" stroke="#dae2e3" stroke-width="1" stroke-dasharray="none"/>
+<path d="M711 462L711.0 462" fill="none" stroke="#536975" stroke-width="14" stroke-dasharray="none"/>
+<text x="723.0" y="468" text-anchor="start" font-size="17" font-weight="700" fill="#536975">0</text>
+<text x="106" y="504" text-anchor="middle" font-size="17" font-weight="500" fill="#142e39">9000</text>
+<text x="229" y="504" text-anchor="middle" font-size="18" font-weight="500" fill="#b85827">3/8</text>
+<text x="323" y="504" text-anchor="middle" font-size="18" font-weight="500" fill="#007868">2/8</text>
+<path d="M422 498L1000 498" fill="none" stroke="#dae2e3" stroke-width="1" stroke-dasharray="none"/>
+<path d="M711 498L589.0 498" fill="none" stroke="#b85827" stroke-width="14" stroke-dasharray="none"/>
+<text x="577.0" y="504" text-anchor="end" font-size="17" font-weight="700" fill="#b85827">-1</text>
+<text x="106" y="540" text-anchor="middle" font-size="17" font-weight="500" fill="#142e39">10000</text>
+<text x="229" y="540" text-anchor="middle" font-size="18" font-weight="500" fill="#b85827">4/8</text>
+<text x="323" y="540" text-anchor="middle" font-size="18" font-weight="500" fill="#007868">5/8</text>
+<path d="M422 534L1000 534" fill="none" stroke="#dae2e3" stroke-width="1" stroke-dasharray="none"/>
+<path d="M711 534L833.0 534" fill="none" stroke="#007868" stroke-width="14" stroke-dasharray="none"/>
+<text x="845.0" y="540" text-anchor="start" font-size="17" font-weight="700" fill="#007868">+1</text>
+<path d="M711 191L711 553" fill="none" stroke="#536975" stroke-width="1" stroke-dasharray="none"/>
+<text x="50" y="603" text-anchor="start" font-size="20" font-weight="700" fill="#142e39">RSI    ·    Побед   4       Ничьих   2       Поражений   4       /       Средняя разница   +0 п.п.</text>
+</svg>
