@@ -6,6 +6,10 @@ We use [Dylan Banarse’s Promptbreeder](https://github.com/dylski/promptbreeder
 
 **Preliminary · seed 1000 only.** The [first paired run](results/population-1000.json) ended at 35/48 for RSI and 25/48 for Fixed. Across the 48 English messages both were correct on 23, only RSI on 12, only Fixed on two, and neither on 11. The primary endpoint is generation 20. We will report the paired distribution across ten seeds separately.
 
+The [interactive chart](https://gh0stwheel-labs.github.io/afterhours/#rsi) shows final accuracy, peak accuracy and the first checkpoint at that peak for each strategy. Best-so-far is the maximum through the current checkpoint, including generation zero. It stays flat until the next observed improvement. Untested generations do not contribute. The primary endpoint remains final accuracy.
+
+For a local snapshot of all completed pairs, run `node scripts/population_charts.cjs` from the project root with the private run summary present. Open `reports/population-accuracy.html` offline. This viewer only reads the summary and never calls the model.
+
 The population experiment runs locally. Each generation randomly pairs ten candidates into five tournaments. The winner by training accuracy survives and proposes a child. Some proposals combine rules from both parents. Only RSI may mutate and inherit the editor. Twelve cases provide error feedback. Eight separate validation cases rank the best policy so far, with training accuracy breaking ties. Exact ties preserve the incumbent.
 
 After selection, we score the saved policies at generations 0, 5, 10, 15 and 20. The same 48 private cases were used for previous controls, so this measures performance on a familiar benchmark. The earlier studies below used the eight validation cases for testing instead.

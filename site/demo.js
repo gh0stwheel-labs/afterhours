@@ -59,27 +59,16 @@ function rsi(){
   const end=points.at(-1)[1]
   const difference=end.rsi-end.fixed
   const gap=pct(difference,run.cases).replace('%','')
-  const pos=n=>100-100*n/run.cases
-  const chart=['fixed','rsi'].map(arm=>{
-    const values=points.map(([g,p])=>p[arm])
-    const path=values.map((n,i)=>25*i+','+pos(n)).join(' ')
-    const markers=values.map((n,i)=>'<i style="left:'+25*i+'%;top:'+pos(n)+'%"></i>').join('')
-    return '<div class="line '+arm+'"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><polyline points="'+path+'" vector-effect="non-scaling-stroke"/></svg>'+markers+'</div>'
-  }).join('')
-  const grid=[0,25,50,75,100].map(n=>'<div class="gridline" style="top:'+(100-n)+'%"><span>'+n+'%</span></div>').join('')
-  const ticks=points.map(([g],i)=>'<span class="tick" style="left:'+25*i+'%">'+g+'</span>').join('')
-  const legend=['rsi','fixed'].map(arm=>'<span class="'+arm+'">'+(arm==='rsi'?'RSI':'Fixed')+' <b>'+pct(end[arm])+'</b> · '+end[arm]+'/48</span>').join('')
-  const rows=points.map(([g,p])=>'<tr><th scope="row">'+g+'</th><td>'+p.fixed+'/48 · '+pct(p.fixed)+'</td><td>'+p.rsi+'/48 · '+pct(p.rsi)+'</td></tr>').join('')
   return heading(t('RSI got '+difference+' more decisions right than Fixed','У RSI на '+difference+' верных ответов больше, чем у Fixed'),
     t('Preliminary · Seed 1000 only · 48 English requests','Предварительно · Только seed 1000 · 48 запросов на английском'),false)+
-    '<div class="legend">'+legend+'</div><div class="plot" aria-hidden="true">'+grid+chart+ticks+'</div>'+
-    '<div class="caption">'+t('Generation','Поколение')+'</div>'+
+    accuracyChart(run,document.documentElement.lang)+
     note(t('RSI trailed Fixed at generations 5, 10 and 15. At generation 20, it led by '+gap+' percentage points. This is the first of 10 planned paired runs.',
       'В поколениях 5, 10 и 15 RSI уступал Fixed. К поколению 20 он вышел вперёд на '+gap+' п. п. Здесь показан первый из 10 запланированных парных запусков.'))+
-    '<details><summary>'+t('Scores and method','Результаты и методика')+'</summary><p>'+
+    '<details><summary>'+t('Method','Методика')+'</summary><p>'+
     t('Both strategies start with the same ten prompts. Fixed rewrites the task prompt. RSI can also rewrite the editor instruction. Generation zero is the best initial candidate. The test uses the same 48 English cases as the prompt comparison.',
       'Обе стратегии начинают с одних и тех же десяти промптов. Fixed меняет промпт задачи. RSI может менять и инструкцию редактора. Нулевая точка — лучший исходный кандидат. Для оценки использованы те же 48 английских запросов, что и в сравнении промптов.')+
-    '</p><table><thead><tr><th>'+t('Generation','Поколение')+'</th><th>Fixed</th><th>RSI</th></tr></thead><tbody>'+rows+'</tbody></table>'+
+    '</p><p>'+t('Peak is the highest observed score. Best-so-far tracks the maximum through each checkpoint. Both are computed after selection and never influence the optimizer.',
+    'Пик — наивысший результат среди пяти измерений. Накопленный максимум учитывает все точки до выбранного поколения включительно. Эти метрики вычисляются после отбора и не влияют на него.')+'</p>'+
     link(repo+'/results/population-1000.json',t('Seed 1000 data','Данные seed 1000'))+'</details>'+
     '<details><summary>'+t('Earlier study · 8 cases, 10 seeds','Предыдущая серия · 8 задач, 10 запусков')+'</summary>'+previousStudy()+'</details>'
 }
@@ -107,7 +96,7 @@ function render(){
 }
 view.onclick=event=>{
   const button=event.target.closest('button')
-  if(!button)return
+  if(!button || button.dataset.mode)return
   if(button.dataset.lang)language=button.dataset.lang
   if(button.dataset.step)index=(index+Number(button.dataset.step)+8)%8
   const selector=button.dataset.lang?'[data-lang="'+language+'"]':'[data-step="'+button.dataset.step+'"]'
