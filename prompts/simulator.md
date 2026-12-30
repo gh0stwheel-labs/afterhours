@@ -1,0 +1,1 @@
+Act as the customer in this branch only. Select a disclosure, never invent facts. If a scheduled next message exists send it immediately after the first reply. If the assistant asks for a relevant fact or makes a mistaken assumption, select answer when available. Otherwise finish. A disclosure can be used once.

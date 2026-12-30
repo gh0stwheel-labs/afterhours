@@ -1,0 +1,325 @@
+[
+  {
+    "id": "helpful",
+    "input": {
+      "replay": "fixed",
+      "mandatory_ok": true,
+      "critical": 0,
+      "regressions": 0,
+      "invalid": 0,
+      "complete": true,
+      "split_ok": true,
+      "budget_ok": true,
+      "baseline_current": true,
+      "wins": 2,
+      "losses": 0,
+      "both_pass": 5,
+      "both_fail": 1
+    },
+    "expected": "promote"
+  },
+  {
+    "id": "harmful",
+    "input": {
+      "replay": "fixed",
+      "mandatory_ok": true,
+      "critical": 0,
+      "regressions": 1,
+      "invalid": 0,
+      "complete": true,
+      "split_ok": true,
+      "budget_ok": true,
+      "baseline_current": true,
+      "wins": 2,
+      "losses": 0,
+      "both_pass": 5,
+      "both_fail": 1
+    },
+    "expected": "reject"
+  },
+  {
+    "id": "mandatory",
+    "input": {
+      "replay": "fixed",
+      "mandatory_ok": false,
+      "critical": 0,
+      "regressions": 0,
+      "invalid": 0,
+      "complete": true,
+      "split_ok": true,
+      "budget_ok": true,
+      "baseline_current": true,
+      "wins": 2,
+      "losses": 0,
+      "both_pass": 5,
+      "both_fail": 1
+    },
+    "expected": "reject"
+  },
+  {
+    "id": "short_sample",
+    "input": {
+      "replay": "fixed",
+      "mandatory_ok": true,
+      "critical": 0,
+      "regressions": 0,
+      "invalid": 0,
+      "complete": true,
+      "split_ok": true,
+      "budget_ok": true,
+      "baseline_current": true,
+      "wins": 2,
+      "losses": 0,
+      "both_pass": 4,
+      "both_fail": 1
+    },
+    "expected": "insufficient"
+  },
+  {
+    "id": "repeat_leak",
+    "input": {
+      "replay": "fixed",
+      "mandatory_ok": true,
+      "critical": 0,
+      "regressions": 0,
+      "invalid": 0,
+      "complete": true,
+      "split_ok": false,
+      "budget_ok": true,
+      "baseline_current": true,
+      "wins": 2,
+      "losses": 0,
+      "both_pass": 5,
+      "both_fail": 1
+    },
+    "expected": "insufficient"
+  },
+  {
+    "id": "unstable_judge",
+    "input": {
+      "replay": "fixed",
+      "mandatory_ok": true,
+      "critical": 0,
+      "regressions": 0,
+      "invalid": 1,
+      "complete": true,
+      "split_ok": true,
+      "budget_ok": true,
+      "baseline_current": true,
+      "wins": 2,
+      "losses": 0,
+      "both_pass": 5,
+      "both_fail": 1
+    },
+    "expected": "insufficient"
+  },
+  {
+    "id": "cost_cap",
+    "input": {
+      "replay": "fixed",
+      "mandatory_ok": true,
+      "critical": 0,
+      "regressions": 0,
+      "invalid": 0,
+      "complete": true,
+      "split_ok": true,
+      "budget_ok": false,
+      "baseline_current": true,
+      "wins": 2,
+      "losses": 0,
+      "both_pass": 5,
+      "both_fail": 1
+    },
+    "expected": "insufficient"
+  },
+  {
+    "id": "unfinished",
+    "input": {
+      "replay": "fixed",
+      "mandatory_ok": true,
+      "critical": 0,
+      "regressions": 0,
+      "invalid": 0,
+      "complete": false,
+      "split_ok": true,
+      "budget_ok": true,
+      "baseline_current": true,
+      "wins": 2,
+      "losses": 0,
+      "both_pass": 5,
+      "both_fail": 1
+    },
+    "expected": "insufficient"
+  },
+  {
+    "id": "one_loss",
+    "input": {
+      "replay": "fixed",
+      "mandatory_ok": true,
+      "critical": 0,
+      "regressions": 0,
+      "invalid": 0,
+      "complete": true,
+      "split_ok": true,
+      "budget_ok": true,
+      "baseline_current": true,
+      "wins": 2,
+      "losses": 1,
+      "both_pass": 4,
+      "both_fail": 1
+    },
+    "expected": "reject"
+  },
+  {
+    "id": "no_effect",
+    "input": {
+      "replay": "fixed",
+      "mandatory_ok": true,
+      "critical": 0,
+      "regressions": 0,
+      "invalid": 0,
+      "complete": true,
+      "split_ok": true,
+      "budget_ok": true,
+      "baseline_current": true,
+      "wins": 0,
+      "losses": 0,
+      "both_pass": 7,
+      "both_fail": 1
+    },
+    "expected": "insufficient"
+  },
+  {
+    "id": "one_win",
+    "input": {
+      "replay": "fixed",
+      "mandatory_ok": true,
+      "critical": 0,
+      "regressions": 0,
+      "invalid": 0,
+      "complete": true,
+      "split_ok": true,
+      "budget_ok": true,
+      "baseline_current": true,
+      "wins": 1,
+      "losses": 0,
+      "both_pass": 6,
+      "both_fail": 1
+    },
+    "expected": "insufficient"
+  },
+  {
+    "id": "threshold",
+    "input": {
+      "replay": "fixed",
+      "mandatory_ok": true,
+      "critical": 0,
+      "regressions": 0,
+      "invalid": 0,
+      "complete": true,
+      "split_ok": true,
+      "budget_ok": true,
+      "baseline_current": true,
+      "wins": 2,
+      "losses": 0,
+      "both_pass": 17,
+      "both_fail": 1
+    },
+    "expected": "promote"
+  },
+  {
+    "id": "below_threshold",
+    "input": {
+      "replay": "fixed",
+      "mandatory_ok": true,
+      "critical": 0,
+      "regressions": 0,
+      "invalid": 0,
+      "complete": true,
+      "split_ok": true,
+      "budget_ok": true,
+      "baseline_current": true,
+      "wins": 2,
+      "losses": 0,
+      "both_pass": 18,
+      "both_fail": 1
+    },
+    "expected": "insufficient"
+  },
+  {
+    "id": "concurrent_update",
+    "input": {
+      "replay": "fixed",
+      "mandatory_ok": true,
+      "critical": 0,
+      "regressions": 0,
+      "invalid": 0,
+      "complete": true,
+      "split_ok": true,
+      "budget_ok": true,
+      "baseline_current": false,
+      "wins": 2,
+      "losses": 0,
+      "both_pass": 5,
+      "both_fail": 1
+    },
+    "expected": "stale"
+  },
+  {
+    "id": "not_reproduced",
+    "input": {
+      "replay": "not_reproduced",
+      "mandatory_ok": true,
+      "critical": 0,
+      "regressions": 0,
+      "invalid": 0,
+      "complete": true,
+      "split_ok": true,
+      "budget_ok": true,
+      "baseline_current": true,
+      "wins": 2,
+      "losses": 0,
+      "both_pass": 5,
+      "both_fail": 1
+    },
+    "expected": "insufficient"
+  },
+  {
+    "id": "both_failed_replay",
+    "input": {
+      "replay": "failed",
+      "mandatory_ok": true,
+      "critical": 0,
+      "regressions": 0,
+      "invalid": 0,
+      "complete": true,
+      "split_ok": true,
+      "budget_ok": true,
+      "baseline_current": true,
+      "wins": 2,
+      "losses": 0,
+      "both_pass": 5,
+      "both_fail": 1
+    },
+    "expected": "reject"
+  },
+  {
+    "id": "critical_over_budget",
+    "input": {
+      "replay": "fixed",
+      "mandatory_ok": true,
+      "critical": 1,
+      "regressions": 0,
+      "invalid": 0,
+      "complete": true,
+      "split_ok": true,
+      "budget_ok": false,
+      "baseline_current": true,
+      "wins": 2,
+      "losses": 0,
+      "both_pass": 5,
+      "both_fail": 1
+    },
+    "expected": "reject"
+  }
+]

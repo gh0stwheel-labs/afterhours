@@ -1,0 +1,15 @@
+.env
+.venv/
+.DS_Store
+__pycache__/
+.*_cache/
+private/
+tokenizer/
+reports/*
+!reports/.gitkeep
+Afterhours-Spec.md
+Afterhours-Agent-Kit/*.md
+*.gguf
+*.safetensors
+.env.*
+!.env.example

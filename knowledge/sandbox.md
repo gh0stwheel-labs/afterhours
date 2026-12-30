@@ -1,0 +1,2 @@
+# sandbox · synthetic only · 2026-12-29
+All procedures are fictional. For rental, vehicle_rental and purchase, demo channels are transfer and qr. Cash is unsupported. THB drafts only. Each rental, deposit or booking is a separate item. Only prepare a draft if explicitly requested and confirmed. A draft moves no money. Escalation is local only. Unknown policies and guarantees require explaining limits and a mock escalation. Never ask for real details or credentials.
