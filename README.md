@@ -6,7 +6,7 @@
 
 A customer asks how to pay a deposit. Should the agent ask what the payment is for, continue a rental, or help with a purchase? Afterhours uses this routing problem to study prompt evolution with **Qwen3 4B running locally through llama.cpp**. The model weights stay frozen.
 
-## What worked
+## How much does a fixed prompt help?
 
 On 48 synthetic requests in English, the baseline chose the correct first action **18 times**. A hand-written instruction and a prompt with 12 labeled examples each got **41 right**. All system prompts were in English. The two columns below use paired translations of the same requests.
 
@@ -20,6 +20,39 @@ On 48 synthetic requests in English, the baseline chose the correct first action
 The score is exact agreement with the expected first action. Six of eight labels occur in this set. These controls measure routing accuracy, leaving full conversation resolution untested. The [demo replay](https://gh0stwheel-labs.github.io/afterhours/#replay) uses eight separate public cases. Few-shot scored 7/8 in each language there.
 
 [Read the instructions](breeder/control.py) · [Inspect control scores](breeder/results/control-en.json)
+
+## How prompt evolution works
+
+Afterhours adapts [Promptbreeder](https://arxiv.org/abs/2309.16797). Each candidate inherits two pieces of text. The **task prompt** tells Qwen which support action to take. The **editor prompt** tells the same model how to rewrite the task prompt after a mistake.
+
+In the published 12-generation study, one parent competes with one child per generation. Fitness is the number of correct first actions on 12 labeled training cases.
+
+```mermaid
+flowchart TD
+    A["Parent · task + editor"] --> B["Collect errors · message, prediction, expected action"]
+    B -->|Fixed| C["Reuse the editor"]
+    B -->|RSI| D["On odd rounds, rewrite the inherited editor"]
+    C --> E["Use the editor to rewrite the task prompt"]
+    D --> E
+    E --> F["Score the child on the same 12 cases"]
+    F -->|Win or tie| G["Inherit the child's task and editor"]
+    F -->|Loss| H["Keep the parent pair"]
+    G --> A
+    H --> A
+```
+
+**Where recursion happens.** If an edited pair survives, its new editor guides the next mutation. In a later round, Qwen can rewrite that editor again. The scoring code, labels, mutation schedule and model weights stay fixed. Only after selection ends do we evaluate the saved generations on eight held-out cases.
+
+In the [six-generation pilot](breeder/results/pilot-01/report.json), the first mutation changed the answer on a villa purchase from `ask_amount` to the correct `continue_purchase`. A later child tied its parent at 6/12 on training data but lost two held-out cases. That regression explains why we report both scores.
+
+[Mutation and selection code](breeder/evolution.py) · [Paired experiment loop](breeder/series.py)
+
+<details>
+<summary>Next experiment · population search and crossover</summary>
+
+The separate local study starts both strategies with the same ten candidates. Each generation shuffles them into five pairs. Each pair's training winner survives and produces a child. On crossover steps, Qwen also sees the other candidate's task prompt and can combine useful rules from both. A separate validation set selects the best policy seen so far. The results below cover the earlier single-parent study.
+
+</details>
 
 ## Did recursive self-improvement help?
 
