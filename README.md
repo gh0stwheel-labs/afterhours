@@ -1,5 +1,7 @@
 # Afterhours · Self-Improving Customer Support Agent
 
+**[Open the interactive demo](https://gh0stwheel-labs.github.io/afterhours/)** · [Русская версия](https://gh0stwheel-labs.github.io/afterhours/ru.html) · [Compare optimizers](https://gh0stwheel-labs.github.io/afterhours/#benchmark-0) · [Run locally](#reproduce-the-scripted-experiment)
+
 A Russian-language support agent that can edit its procedural memory and the strategy it uses to propose those edits. Python, LangGraph, PostgreSQL and a versioned, reversible release process.
 
 **Research status** · The recursive loop runs end to end with scripted model outputs. Local Qwen inference has been exercised on two public examples. The independent Qwen + GPT comparison is pending. No live RSI advantage is claimed.
