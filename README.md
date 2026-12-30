@@ -19,6 +19,8 @@ Both strategies start with the same ten candidate prompts. Fixed evolves the tas
 
 RSI trailed at all three intermediate checkpoints. At the final checkpoint it solved 12 cases that Fixed missed and missed two that Fixed solved. We scored all checkpoints after selection on the same 48 English requests used for the static controls below.
 
+**Final Accuracy** is the score at generation 20. **Peak Accuracy** is the highest score observed at the five checkpoints. Both strategies finished at their peak in this run. Fixed first reached its peak at generation 5 and RSI at generation 20. Switch to **Best-so-far** in the demo to see the running maximum. These retrospective scores never guide selection.
+
 [Explore the five checkpoints](https://gh0stwheel-labs.github.io/afterhours/#rsi) · [Protocol and costs](breeder/README.md#population-study) · [Seed 1000 data](breeder/results/population-1000.json)
 
 ## How much does a fixed prompt help?

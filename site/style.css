@@ -67,11 +67,8 @@ details p{margin:10px 0}
   .graph text:nth-child(2){transform:translateX(70px)}
   .graph text:nth-child(3){display:none}
 }
-.legend{display:flex;align-items:center;gap:32px;font-size:17px;flex-wrap:wrap}
 .rsi{color:#007465}
 .fixed{color:#ae5524}
-.legend span:before{content:'';display:inline-block;width:10px;height:10px;border-radius:50%;background:currentColor;margin-right:7px}
-.legend b{font-size:22px;margin-left:6px}
 .plot{position:relative;height:190px;margin:24px 24px 36px 56px;font-size:14px;color:var(--muted)}
 .gridline,.line,.line svg{position:absolute;inset:0}
 .gridline{height:0;border-top:1px solid var(--line)}
@@ -79,14 +76,31 @@ details p{margin:10px 0}
 .tick{position:absolute;top:calc(100% + 8px);transform:translateX(-50%)}
 .line svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:3}
 .line i{position:absolute;transform:translate(-50%,-50%);border-radius:50%;width:10px;height:10px;background:currentColor;outline:2px solid #fcfcf9}
-.fixed i:first-of-type{width:17px;height:17px}
 .caption{text-align:center;font-size:14px;color:var(--muted)}
 table{border-collapse:collapse;width:100%;margin:14px 0}
 td,th{text-align:left;border-bottom:1px solid var(--line);padding:8px 0}
 @media(max-width:740px){
-  .legend{font-size:13px;gap:8px 16px}
-  .legend b{font-size:15px;margin-left:0}
-  .legend span:before{margin-right:4px;width:7px;height:7px}
   .plot{height:158px;margin-left:44px;margin-right:14px;font-size:12px}
   table{font-size:13px}
 }
+.accuracy .running,.accuracy.show-best .observed{display:none}
+.accuracy.show-best .running{display:block}
+.accuracy .switch{width:fit-content;margin:20px auto 0}
+.accuracy .summary{margin:0}
+.summary thead,.checkpoints thead{font-size:14px;color:var(--muted)}
+.summary td b{font-size:20px}
+.summary td small{margin-left:7px}
+.summary tbody th:before{content:'';display:inline-block;width:10px;height:10px;margin-right:8px;background:currentColor;border-radius:50%}
+.summary .fixed th:before,.line.fixed i{border-radius:1px}
+.line.fixed i{width:14px;height:14px}
+.line.rsi i{width:8px;height:8px;outline-width:1px}
+.checkpoints th,.checkpoints td{text-align:center}
+@media(max-width:740px){
+  .summary thead{font-size:12px}
+  .summary td b{font-size:16px}
+  .summary td small{display:block;margin:0;font-size:12px}
+  .summary th{padding-right:8px}
+  .checkpoints,.checkpoints thead{font-size:clamp(10px,3vw,13px)}
+  .accuracy .switch button{font-size:13px;padding:8px}
+}
+.line.rsi path{stroke-dasharray:8 4}
