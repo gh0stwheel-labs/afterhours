@@ -70,7 +70,7 @@ function rsi(){
   const ticks=points.map(([g],i)=>'<span class="tick" style="left:'+25*i+'%">'+g+'</span>').join('')
   const legend=['rsi','fixed'].map(arm=>'<span class="'+arm+'">'+(arm==='rsi'?'RSI':'Fixed')+' <b>'+pct(end[arm])+'</b> · '+end[arm]+'/48</span>').join('')
   const rows=points.map(([g,p])=>'<tr><th scope="row">'+g+'</th><td>'+p.fixed+'/48 · '+pct(p.fixed)+'</td><td>'+p.rsi+'/48 · '+pct(p.rsi)+'</td></tr>').join('')
-  return heading(t('RSI got '+difference+' more decisions right than Fixed','RSI выбрал верное действие на '+difference+' раз чаще, чем Fixed'),
+  return heading(t('RSI got '+difference+' more decisions right than Fixed','У RSI на '+difference+' верных ответов больше, чем у Fixed'),
     t('Preliminary · Seed 1000 only · 48 English requests','Предварительно · Только seed 1000 · 48 запросов на английском'),false)+
     '<div class="legend">'+legend+'</div><div class="plot" aria-hidden="true">'+grid+chart+ticks+'</div>'+
     '<div class="caption">'+t('Generation','Поколение')+'</div>'+
