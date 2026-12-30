@@ -21,6 +21,9 @@ def adapt(params: Data, role: Role, payload: Data) -> Data:
     system = params["messages"][0]
     if role == "support":
         schema = params.pop("response_format")["json_schema"]["schema"]
+        # A single-decision pilot ends with a customer reply and cannot execute tools.
+        if payload.get("reply_only"):
+            params["tools"] = []
         params["tools"].append(
             dict(
                 type="function",

@@ -1,142 +1,56 @@
-# Afterhours · Self-Improving Customer Support Agent
+# Afterhours
 
-**[Open the interactive demo](https://gh0stwheel-labs.github.io/afterhours/)** · [Русская версия](https://gh0stwheel-labs.github.io/afterhours/ru.html) · [Compare optimizers](https://gh0stwheel-labs.github.io/afterhours/#benchmark-0) · [Run locally](#reproduce-the-scripted-experiment)
+**Can a local support agent improve the instructions it uses to improve itself?**
 
-A Russian-language support agent that can edit its procedural memory and the strategy it uses to propose those edits. Python, LangGraph, PostgreSQL and a versioned, reversible release process.
+[Interactive demo](https://gh0stwheel-labs.github.io/afterhours/) · [Демо на русском](https://gh0stwheel-labs.github.io/afterhours/ru.html) · [Experiment guide](breeder/README.md) · [Architecture](docs/support.md#architecture)
 
-## Local Qwen · Promptbreeder
+A customer asks how to pay a deposit. Should the agent ask what the payment is for, continue a rental, or help with a purchase? Afterhours uses this routing problem to study prompt evolution with **Qwen3 4B running locally through llama.cpp**. The model weights stay frozen.
 
-[Experiment and reproduction guide](breeder/README.md) · [Measured learning curves](site/promptbreeder.svg)
+## What worked
 
-**10 paired seeds × 12 generations** · Both optimizers finished at 46.25% against a 50% baseline. RSI won four pairs and lost four, with two ties. [Learning curves](site/qwen-generations.svg) · [Per-seed comparison](site/qwen-seeds.svg) · [Data](breeder/results/series-01.json)
+On 48 synthetic requests in English, the baseline chose the correct first action **18 times**. A hand-written instruction and a prompt with 12 labeled examples each got **41 right**. All system prompts were in English. The two columns below use paired translations of the same requests.
 
-**Initial pilot** · Six rounds of first-action routing on Qwen3 4B. RSI reached 5/8 on held-out scenarios in rounds 1 and 2, finishing at 3/8 against 4/8 for both controls. One pilot, eight public test cases, no sustained advantage. The offline experiment runs independently of the full support stack below.
+| Fixed prompt | English requests | Russian requests |
+| --- | ---: | ---: |
+| Baseline · task and eight labels | 18/48 · 37.50% | 17/48 · 35.42% |
+| Expert Prompt · hand-written routing guidance | **41/48 · 85.42%** | **40/48 · 83.33%** |
+| Few-shot · 12 labeled examples | **41/48 · 85.42%** | 38/48 · 79.17% |
+| Procedural Memory · ordered rules | 30/48 · 62.50% | 28/48 · 58.33% |
 
-## Original support workflow
+The score is exact agreement with the expected first action. Six of eight labels occur in this set. These controls measure routing accuracy, leaving full conversation resolution untested. The [demo replay](https://gh0stwheel-labs.github.io/afterhours/#replay) uses eight separate public cases. Few-shot scored 7/8 in each language there.
 
-**Research status** · The recursive loop runs end to end with scripted model outputs. Local Qwen inference has been exercised on two public examples. The independent Qwen + GPT comparison is pending. No live RSI advantage is claimed.
+[Read the instructions](breeder/control.py) · [Inspect control scores](breeder/results/control-en.json)
 
-| What to explore | Entry point |
-| --- | --- |
-| Review the two scripted outcomes immediately | [Results](docs/meta-results.md) or open [the interactive demo](docs/meta-demo.html) locally |
-| Run four real local generations without an API key | [Qwen paired probe](docs/qwen.md) |
-| Test local Qwen with a separate GPT Judge | [Hybrid pilot and RSI](docs/qwen.md#hybrid-pilot-and-rsi) |
-| Follow one self-edit through validation | [Improver](afterhours/improver.py) → [paired benchmark](afterhours/meta_benchmark.py) → [version activation](afterhours/meta.py) |
-| Inspect the immutable decision criteria | [Evaluator](afterhours/evaluation.py) and [tests](tests/test_meta.py) |
+## Did recursive self-improvement help?
 
-> Can an agent learn procedures from its interactions without weight updates or ratings? At the same budget, does improving the procedure that proposes those changes help on new tasks?
+**No sustained advantage in the first paired study.** On eight public cases across ten seeds, both optimizers finished at **46.25%** (37/80), below the original 50%. The recursive variant won four pairs, tied two and lost four. This earlier experiment used a different prompt and dataset from the 48-case comparison.
 
-![Scripted repair scenario showing the first possible effect of an optimizer change in round two](docs/fixture-preview.png)
+| Strategy over 12 generations | What Qwen edits | Tokens used |
+| --- | --- | ---: |
+| Fixed Improver | The routing instruction | 213,891 |
+| Recursive self-improvement (RSI) | The routing instruction and its editor instruction | 379,689 |
 
-*Scripted control experiment. The first round selects a change. Only later rounds measure its effect.*
+Each strategy proposed 12 changes per seed. RSI spent 26,084 tokens directly on editing its optimizer. It improved on the selection examples, but those gains did not carry over. Each seed reused the same eight evaluation cases, so the study measures sensitivity to the optimizer seed on a small sample.
 
-A customer asks about a deposit. Does the agent assume a rental, ask what the deposit is for, or follow the purchase procedure the customer already named? Afterhours identifies the first unsupported decision, proposes one rule, restores the conversation at that decision and tests the change against the current agent. Every proposed release has an evidence trail and a rollback target.
+[Explore the learning curves](https://gh0stwheel-labs.github.io/afterhours/#rsi) · [Per-seed results](breeder/results/series-01.json) · [Adaptation of Promptbreeder](breeder/README.md)
 
-**Независимая демоверсия · Только вымышленные данные**
+## Run locally
 
-The business setting draws on public ARBI Exchange material. All channels, draft actions, operator tickets and evaluation tasks are simulations. No payment integration, real handoff or real customer information is required. Use fictional messages only.
-
-[RSI demo in Russian](docs/meta-demo.html) · [RSI protocol](docs/meta.md) · [RSI results and costs](docs/meta-results.md) · [Design and sources](docs/design.md) · [Support protocol](docs/research.md) · [Local verification](docs/results.md) · [Operator guide](docs/operator.md)
-
-Open `docs/meta-demo.html` locally to switch between two recorded Fixture comparisons. No server or credentials are needed.
-
-## Reproduce the scripted experiment
-
-Use Docker Desktop or Docker Engine with Compose v2. The first build downloads dependencies and tokenizer data. All fixture runs after the build use local resources only. On a fresh clone create a private environment file once.
+Replay the six-generation pilot and verify its recorded decisions with Python 3.12 from the repository root. No model download, database or credentials are required.
 
 ```sh
-test -f .env || cp .env.example .env
-chmod 600 .env
-docker compose up -d --wait db
-docker compose build app worker bot
-docker compose run --rm app migrate
-docker compose run --rm app meta-run --scenario neutral --rounds 3
-docker compose run --rm app meta-run --scenario repair --rounds 3
-docker compose run --rm app meta-budget --rounds 3
-docker compose run --rm app demo --mode fixture
-docker compose run --rm app test
-docker compose run --rm app status
+python3 -m breeder.audit breeder/results/pilot-01
+python3 -m http.server 8000 --bind 127.0.0.1 --directory site
 ```
 
-The first two commands after migration compare a permanently fixed Improver with a version allowed to edit its own strategy. The neutral control should tie. The repair script deliberately starts with an overbroad rule. Look at `rounds[0].steps.mutation` and compare its version with the next round's incumbent. An accepted optimizer first contributes to the comparison in the **next** round. The budget command runs only local projections.
+Open [localhost:8000](http://127.0.0.1:8000/). The site displays recorded inferences. To generate new ones, follow the [local Qwen guide](breeder/README.md). The public repository includes the pilot traces and aggregate control results. The 48-case replication set stays private.
 
-For the separate Support demo, inspect the two outcomes below.
+## Engineering
 
-1. Read the first JSON summary. The useful lesson prevents an unwarranted assumption. The public scripted comparison is 5/8 → 7/8. Both agents fail the same eighth scenario.
-2. Read the second summary. The instruction to always ask about the transaction produces a redundant question. The regression blocks release before the evaluation panel.
-3. Open the two printed files in `reports/`. Start at `report`, then inspect `proposal`, the replay trials and the first regression pair. Each trial links to its source events, checkpoints, tool outcomes and measured usage. The CLI and Telegram render the same evidence.
+- [Prompt evolution](breeder/evolution.py) pairs a task prompt with its editing instruction. [Offline replay](breeder/analyze.py) checks request hashes, selection decisions, and token accounting.
+- [Support workflow](docs/support.md) runs an async Python application with LangGraph, PostgreSQL, Telegram and a CLI. A separate scripted demo exercises failure analysis, replay, regression checks and rollback.
+- [Release controls](afterhours/meta.py) version optimizer changes separately from support memory. The routing experiments cannot deploy changes to that workflow.
 
-These are programmed model responses processed by the actual graph, database, evaluator and release rule. They demonstrate system behavior. The empirical question remains open until independent live comparisons are available.
+The simulation draws on public ARBI Exchange information. It has no affiliation with the exchange and handles no real payments. Use fictional data only.
 
-## Running the system
-
-```sh
-docker compose run --rm app budget
-docker compose run --rm app inspect --experiment EXPERIMENT_ID
-docker compose run --rm app rollback --scope SCOPE_ID --version BASELINE_ID
-```
-
-Use the IDs printed by the demo. Rollback moves the pointer to an ancestor and appends an audit event. It changes that sandbox, so inspect the report first. Sessions retain their starting snapshot. A new chat picks up the current pointer.
-
-For Telegram, add `TELEGRAM_TOKEN` and an independently generated, private `OWNER_SECRET` to `.env`. Start the two processes after migration and the fixture demo.
-
-```sh
-docker compose up -d bot worker
-docker compose logs --tail=30 worker
-```
-
-| Command | Behavior |
-| --- | --- |
-| /start, /chat | Safety notice, private menu, new conversation |
-| /demo | Saved synthetic walkthrough and harmful alternative |
-| /recorded | Read-only playback of an explicitly exported live experiment, when available |
-| /inspect | Latest own chat turn, tool names, facts and sources. Real task success stays unknown without a reference |
-| /dream | Budget preview and a separate confirmation for one synthetic experiment |
-| /report, /compare | Decision, totals, invalidation reason and versions |
-| /memory, /versions | Current lessons and version graph for this scope |
-| /reset | Cancel further work, close sessions and detach the current scopes |
-
-No Telegram account is needed for local tests. Fixture replies cover the supplied stories. Unscripted questions can lead to a mock escalation. The live agent can answer free text subject to redaction and spending controls.
-
-## Architecture
-
-```mermaid
-flowchart LR
-  CLI --> App[Python application]
-  Telegram --> App
-  App --> Graph[LangGraph turn]
-  App --> PG[(PostgreSQL)]
-  PG --> Worker
-  Worker --> Graph
-  Worker --> Analyze --> Reflect --> Replay --> Regression --> Fresh --> Gate
-  CLI --> Benchmark[Meta-Benchmark]
-  Benchmark --> Improver
-  Improver -->|Support lesson| Replay
-  Improver -->|Self edit| Challenger[Versioned strategy]
-  Challenger --> Benchmark
-  Benchmark --> Holdout[Fixed vs pre-round incumbent]
-  Holdout --> PG
-  Gate --> PG
-  Graph --> PG
-  Graph --> Tools[Sandbox tools]
-  Graph --> Meter[Metered model adapter]
-  Worker --> Meter
-  Meter --> Fixture
-  Meter --> Live[OpenAI Responses or compatible chat]
-  Live -. metadata .-> Langfuse
-```
-
-One package, an async bot, a worker, a CLI and PostgreSQL 16. LangGraph and the application ledger use separate database connections. The worker takes advisory locks and resumes unfinished work. No broker, periodic paid scheduler, retrieval service or model training is required. The verified Markdown cards and the full ordered list of active lessons fit in each support request.
-
-## Development
-
-The lockfile pins the resolved environment. The container runs Python 3.12. The test suite creates and drops a uniquely named schema on the local PostgreSQL instance. It uses scripted data and loopback HTTP servers. It never needs real API keys. For local Python tooling run the following in this directory.
-
-```sh
-uv sync --frozen --python 3.12
-uv run ruff check afterhours tests
-uv run ruff format --check afterhours tests
-uv run mypy afterhours
-```
-
-Only Compose loads `.env` automatically. Native invocations require exported variables and a reachable test PostgreSQL. The Compose database has no published port. Use the [operator guide](docs/operator.md) for account checks, limits, private data, live mode and VPS deployment.
+The optimizer adapts [Dylan Banarse’s Promptbreeder](https://github.com/dylski/promptbreeder) under its [MIT license](breeder/LICENSE). See [Fernando et al., Promptbreeder](https://arxiv.org/abs/2309.16797) for the original method.

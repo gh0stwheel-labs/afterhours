@@ -11,6 +11,9 @@ async def isolated_schema():
     name = "test_" + uid()
     previous = os.environ.get("PGOPTIONS", "")
     async with connect() as admin:
+        # Schema isolation does not isolate the application-wide experiment locks.
+        # Serialize test sessions on the same database until the admin connection closes.
+        await admin.execute("SELECT pg_advisory_lock(hashtextextended('afterhours:pytest',0))")
         await admin.execute(f"CREATE SCHEMA {name}")
         os.environ["PGOPTIONS"] = f"-c search_path={name}"
         try:

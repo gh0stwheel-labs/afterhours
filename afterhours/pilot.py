@@ -29,6 +29,7 @@ def order(case: Case) -> tuple[str, str]:
 def request_for(case: Case, arm: str) -> Data:
     s = initial("pilot", "baseline")
     return dict(
+        reply_only=True,
         events=[dict(kind="customer", id=1, step=1, text=case.opening_message)],
         knowledge=CARDS,
         lessons=[] if arm == "baseline" else [HELPFUL.render()],

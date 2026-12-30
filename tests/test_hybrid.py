@@ -47,6 +47,8 @@ def test_route_and_tool_schema(paid, monkeypatch):  # noqa: F811
     assert "response_format" not in a and a["tool_choice"] == "required"
     assert a["max_completion_tokens"] == 640
     assert a["tools"][-1]["function"]["name"] == "reply_to_customer"
+    assert len(a["tools"]) == 1
+    assert len(live.params("support", dict(p, reply_only=False))["tools"]) > 1
     assert live.params("judge", {})["model"] == "test-judge"
     monkeypatch.setenv("OPENAI_BASE_URL", "http://127.0.0.1:1888")
     with pytest.raises(Invalid, match="invalid_hybrid_profile"):
