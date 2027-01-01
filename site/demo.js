@@ -53,24 +53,45 @@ function replay(){
       return '<div class="result"><b>'+name+'</b><span>'+actions[answer]+'</span><b class="'+(ok?'good':'bad')+'">'+(ok?'✓':'×')+'</b></div>'
     }).join('')+'</div><div class="step"><button data-step="-1">'+t('← Previous','← Назад')+'</button><span>'+(index+1)+' / 8</span><button data-step="1">'+t('Next →','Далее →')+'</button></div>'
 }
+let selectedSeed = 'all'
 function rsi(){
-  const run=study.population
-  const points=Object.entries(run.correct)
-  const end=points.at(-1)[1]
-  const difference=end.rsi-end.fixed
-  const gap=pct(difference,run.cases).replace('%','')
-  return heading(t('RSI got '+difference+' more decisions right than Fixed','У RSI на '+difference+' верных ответов больше, чем у Fixed'),
-    t('Preliminary · Seed 1000 only · 48 English requests','Предварительно · Только seed 1000 · 48 запросов на английском'),false)+
-    accuracyChart(run,document.documentElement.lang)+
-    note(t('RSI trailed Fixed at generations 5, 10 and 15. At generation 20, it led by '+gap+' percentage points. This is the first of 10 planned paired runs.',
-      'В поколениях 5, 10 и 15 RSI уступал Fixed. К поколению 20 он вышел вперёд на '+gap+' п. п. Здесь показан первый из 10 запланированных парных запусков.'))+
-    '<details><summary>'+t('Method','Методика')+'</summary><p>'+
-    t('Both strategies start with the same ten prompts. Fixed rewrites the task prompt. RSI can also rewrite the editor instruction. Generation zero is the best initial candidate. The test uses the same 48 English cases as the prompt comparison.',
-      'Обе стратегии начинают с одних и тех же десяти промптов. Fixed меняет промпт задачи. RSI может менять и инструкцию редактора. Нулевая точка — лучший исходный кандидат. Для оценки использованы те же 48 английских запросов, что и в сравнении промптов.')+
-    '</p><p>'+t('Peak is the highest observed score. Best-so-far tracks the maximum through each checkpoint. Both are computed after selection and never influence the optimizer.',
-    'Пик — наивысший результат среди пяти измерений. Накопленный максимум учитывает все точки до выбранного поколения включительно. Эти метрики вычисляются после отбора и не влияют на него.')+'</p>'+
-    link(repo+'/results/population-1000.json',t('Seed 1000 data','Данные seed 1000'))+'</details>'+
+  const data=study.population
+  const run=data.runs.find(r=>String(r.seed)===selectedSeed)
+  const options=data.runs.map(r=>'<option '+(run===r?'selected ':'')+'value="'+r.seed+'">Seed '+r.seed+'</option>').join('')
+  const controls='<label class="seed">'+t('View','Выборка')+' <select id="seed"><option value="all">'+t('All 10 seeds','Все 10 запусков')+'</option>'+options+'</select></label>'
+  const table=data.runs.map(row=>{
+    const fixed=row.correct[20].fixed, rsi=row.correct[20].rsi, d=rsi-fixed
+    const width=Math.abs(d)*5
+    const bar='<i style="width:'+width+'%;left:'+(d>=0?50:50-width)+'%"></i>'
+    return '<tr><th>'+row.seed+'</th><td>'+fixed+'</td><td>'+rsi+'</td><td class="'+(d>0?'rsi':d<0?'fixed':'')+'"><div class="delta">'+bar+'</div>'+(d>0?'+':'')+d+'</td></tr>'
+  }).join('')
+  const selected=run ? t('Seed ','Запуск ')+run.seed+t(' · 48 English requests',' · 48 запросов на английском') :
+    t('10 paired seeds · 20 generations · 48 English requests','10 парных запусков · 20 поколений · 48 запросов на английском')
+  const title = run ? t('First-action accuracy','Точность первого действия') :
+    t('RSI led by 6.04 percentage points on average','Средняя точность RSI выше на 6,04 п. п.')
+  return '<div class="row"><div><h2>'+title+'</h2><p>'+selected+'</p></div>'+controls+'</div>'+
+    accuracyChart(run||data,document.documentElement.lang)+
+    note(t('Across all ten pairs, RSI won six, tied one and lost three. The exact sign test (p = 0.508) does not establish a consistent advantage.',
+      'Во всей серии у RSI шесть побед, одна ничья и три поражения. Точный критерий знаков (p = 0,508) не подтвердил устойчивое преимущество.'))+
+    '<details><summary>'+t('Final scores by seed','Итоги по каждому запуску')+'</summary><p>'+t('Correct decisions out of 48 at generation 20','Верные решения из 48 в поколении 20')+
+    '</p><table class="pairs"><thead><tr><th>Seed</th><th>Fixed</th><th>RSI</th><th>RSI − Fixed</th></tr></thead><tbody>'+table+'</tbody></table></details>'+
+    '<details><summary>'+t('Method and cost','Методика и затраты')+'</summary><p>'+
+    t('Both strategies start with the same ten prompts. Fixed rewrites the task prompt. RSI can also rewrite the editor instruction. All seeds reuse the same 48 cases. The sign test excludes the tied pair.',
+      'Обе стратегии начинают с десяти одинаковых для каждой пары промптов. Fixed меняет промпт задачи. RSI может менять и инструкцию редактора. Во всех запусках использованы одни и те же 48 задач. Ничья исключена из критерия знаков.')+
+    '</p><p>'+t('SD is the sample standard deviation of final accuracy across seeds. Each peak is the highest of five scores. Best-so-far tracks the running maximum for each seed before averaging. Test scores never guide selection.',
+      'SD — выборочное стандартное отклонение итоговой точности. Пик — наивысший результат среди пяти измерений. Накопленный максимум считаем отдельно для каждого запуска, затем усредняем. Тестовые оценки не влияют на отбор.')+
+    '</p><p>'+t('49,030 local calls · 7,650,059 tokens. RSI used 9.59% more tokens than Fixed after shared initialization.',
+      '49 030 локальных вызовов · 7 650 059 токенов. После общей инициализации RSI использовал на 9,59% больше токенов, чем Fixed.')+'</p>'+
+    link(repo+'/results/population.json',t('Results for all seeds','Данные всех запусков'))+'</details>'+
     '<details><summary>'+t('Earlier study · 8 cases, 10 seeds','Предыдущая серия · 8 задач, 10 запусков')+'</summary>'+previousStudy()+'</details>'
+}
+view.onchange = event => {
+  if(event.target.id!=='seed')return
+  selectedSeed=event.target.value
+  const running=Boolean(view.querySelector('.show-best'))
+  render()
+  if(running)view.querySelector('[data-mode="running"]').click()
+  $('#seed').focus({preventScroll:true})
 }
 function previousStudy(){
   const x=i=>84+69*i, y=v=>218-4*(v-20)

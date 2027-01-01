@@ -56,7 +56,9 @@ def test_first_population_seed():
         .strip()
         .removesuffix(";")
     )
-    assert page["population"] == record
+    first = page["population"]["runs"][0]
+    for key in ("seed", "cases", "correct", "usage"):
+        assert first[key] == record[key]
     assert record["seed"] == 1000 and record["cases"] == 48
     assert list(record["correct"]) == ["0", "5", "10", "15", "20"]
     final = record["final"]

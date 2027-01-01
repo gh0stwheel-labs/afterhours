@@ -6,22 +6,25 @@
 
 A customer asks how to pay a deposit. Should the agent ask what the payment is for, continue a rental, or help with a purchase? Afterhours uses this routing problem to study prompt evolution with **Qwen3 4B running locally through llama.cpp**. The model weights stay frozen.
 
-## Preliminary result · first paired seed
+## Results · 10 paired seeds, 20 generations
 
-**RSI chose the correct first action on 35 of 48 requests (72.92%). Fixed got 25 right (52.08%).** The difference was 10 decisions, or **+20.83 percentage points**, calculated from the counts. This is seed 1000, the first of 10 planned pairs. The result may change across seeds.
+**Recursive self-improvement (RSI) averaged 68.54% first-action accuracy. Fixed averaged 62.50%.** RSI won six pairs, lost three and tied one. The observed lead of **6.04 percentage points** varied across seeds. The two-sided exact sign test gave *p* = 0.508, so the study does not establish a consistent advantage.
 
-Both strategies start with the same ten candidate prompts. Fixed evolves the task prompt. Recursive self-improvement (RSI) also evolves the instruction that edits it. At generation zero, both use the best candidate from the initial population.
+Fixed evolves the routing prompt. RSI can also rewrite the instruction that generates those edits. Both start from the same ten candidates within each pair. Each run uses the same 48 English requests, giving 480 decisions per strategy at the final checkpoint.
 
-| Generation | 0 | 5 | 10 | 15 | 20 |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Fixed · correct out of 48 | 24 | 25 | 25 | 25 | **25** |
-| RSI · correct out of 48 | 24 | 20 | 20 | 20 | **35** |
+![Mean accuracy and paired final differences for the ten seeds](site/population.svg)
 
-RSI trailed at all three intermediate checkpoints. At the final checkpoint it solved 12 cases that Fixed missed and missed two that Fixed solved. We scored all checkpoints after selection on the same 48 English requests used for the static controls below.
+| Metric | Fixed | RSI |
+| --- | ---: | ---: |
+| Final accuracy · generation 20 | 300/480 · 62.50% | 329/480 · 68.54% |
+| Sample standard deviation across seeds | 10.21 pp | 7.31 pp |
+| Mean of each seed’s peak accuracy | 66.25% | 71.25% |
+| Highest observed score on one seed | 37/48 · 77.08% | 39/48 · 81.25% |
+| Tokens after shared initialization | 3,502,966 | 3,838,939 |
 
-**Final Accuracy** is the score at generation 20. **Peak Accuracy** is the highest score observed at the five checkpoints. Both strategies finished at their peak in this run. Fixed first reached its peak at generation 5 and RSI at generation 20. Switch to **Best-so-far** in the demo to see the running maximum. These retrospective scores never guide selection.
+RSI used **9.59% more tokens** after initialization. Its mean accuracy lagged Fixed at generations 10 and 15 before pulling ahead at generation 20. Peaks and running maxima describe the five measured checkpoints only. They never guide selection.
 
-[Explore the five checkpoints](https://gh0stwheel-labs.github.io/afterhours/#rsi) · [Protocol and costs](breeder/README.md#population-study) · [Seed 1000 data](breeder/results/population-1000.json)
+[Explore all seeds](https://gh0stwheel-labs.github.io/afterhours/#rsi) · [Per-seed scores and costs](breeder/README.md#population-study) · [Download aggregate data](breeder/results/population.json)
 
 ## How much does a fixed prompt help?
 
@@ -42,34 +45,25 @@ The score is exact agreement with the expected first action. Six of eight labels
 
 Afterhours adapts [Promptbreeder](https://arxiv.org/abs/2309.16797). Each candidate inherits two pieces of text. The **task prompt** tells Qwen which support action to take. The **editor prompt** tells the same model how to rewrite the task prompt after a mistake.
 
-In the earlier 12-generation study, one parent competes with one child per generation. Fitness is the number of correct first actions on 12 labeled training cases.
+Each generation shuffles ten candidates into five pairs. The winner of each tournament survives and proposes a child. On crossover steps, Qwen can combine rules from both parents. Only the RSI arm can pass an edited editor prompt to the next generation.
 
 ```mermaid
 flowchart TD
-    A["Parent · task + editor"] --> B["Collect errors · message, prediction, expected action"]
-    B -->|Fixed| C["Reuse the editor"]
-    B -->|RSI| D["On odd rounds, rewrite the inherited editor"]
-    C --> E["Use the editor to rewrite the task prompt"]
-    D --> E
-    E --> F["Score the child on the same 12 cases"]
-    F -->|Win or tie| G["Inherit the child's task and editor"]
-    F -->|Loss| H["Keep the parent pair"]
+    A["10 prompt pairs"] --> B["5 tournaments on 12 training cases"]
+    B --> C["Keep the winners"]
+    C -->|Fixed| D["Reuse the editor"]
+    C -->|RSI| E["Rewrite the editor on alternating slots"]
+    D --> F["Generate child task prompts"]
+    E --> F
+    F --> G["Winners and children"]
     G --> A
-    H --> A
+    G --> H["Track the best policy on 8 validation cases"]
+    H --> I["After selection, test 5 checkpoints on 48 cases"]
 ```
 
-**Where recursion happens.** If an edited pair survives, its new editor guides the next mutation. In a later round, Qwen can rewrite that editor again. The scoring code, labels, mutation schedule and model weights stay fixed. Only after selection ends do we evaluate the saved generations on eight held-out cases.
+**Where recursion happens.** An inherited editor shapes future prompt changes and can itself be rewritten again. The scorer, labels, schedule and model weights stay fixed. Only the 12 training examples provide error feedback. Validation ranks policies separately. Test outcomes never feed back into either step.
 
-In the [six-generation pilot](breeder/results/pilot-01/report.json), the first mutation changed the answer on a villa purchase from `ask_amount` to the correct `continue_purchase`. A later child tied its parent at 6/12 on training data but lost two held-out cases. That regression explains why we report both scores.
-
-[Mutation and selection code](breeder/evolution.py) · [Paired experiment loop](breeder/series.py)
-
-<details>
-<summary>Current experiment · population search and crossover</summary>
-
-The separate local study starts both strategies with the same ten candidates. Each generation shuffles them into five pairs. Each pair's training winner survives and produces a child. On crossover steps, Qwen also sees the other candidate's task prompt and can combine useful rules from both. A separate validation set selects the best policy seen so far. The results below cover the earlier single-parent study.
-
-</details>
+[Population search](breeder/population.py) · [Protocol](breeder/population.md) · [Offline audit](breeder/population_report.py)
 
 ## Earlier single-parent study · 10 paired seeds
 
@@ -86,9 +80,10 @@ Each strategy proposed 12 changes per seed. RSI spent 26,084 tokens directly on 
 
 ## Run locally
 
-Replay the six-generation pilot and verify its recorded decisions with Python 3.12 from the repository root. No model download, database or credentials are required.
+Rebuild the final figure from public counts, then verify the separate six-generation pilot with Python 3.12 from the repository root. No model download, database or credentials are required.
 
 ```sh
+python3 -m breeder.population_plot
 python3 -m breeder.audit breeder/results/pilot-01
 python3 -m http.server 8000 --bind 127.0.0.1 --directory site
 ```

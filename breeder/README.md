@@ -1,28 +1,57 @@
-# Afterhours · Promptbreeder pilot
+# Afterhours · Prompt evolution studies
 
 We use [Dylan Banarse’s Promptbreeder](https://github.com/dylski/promptbreeder) under the [MIT license](LICENSE). The paired task and mutation instructions, hypermutation template and binary tournament are adapted from [mutator.py](https://github.com/dylski/promptbreeder/blob/main/mutator.py) and [ga.py](https://github.com/dylski/promptbreeder/blob/main/ga.py). See [Fernando et al.](https://arxiv.org/abs/2309.16797) for the original method.
 
 ## Population study
 
-**Preliminary · seed 1000 only.** The [first paired run](results/population-1000.json) ended at 35/48 for RSI and 25/48 for Fixed. Across the 48 English messages both were correct on 23, only RSI on 12, only Fixed on two, and neither on 11. The primary endpoint is generation 20. We will report the paired distribution across ten seeds separately.
+**All ten pairs completed.** The primary outcome is the difference in first-action accuracy at generation 20. Fixed averaged 62.50% and RSI averaged 68.54%. The observed difference was 29 correct decisions across 480 paired evaluations. We reused 48 English cases, so the unit for the sign test is a seed pair.
 
-The [interactive chart](https://gh0stwheel-labs.github.io/afterhours/#rsi) shows final accuracy, peak accuracy and the first checkpoint at that peak for each strategy. Best-so-far is the maximum through the current checkpoint, including generation zero. It stays flat until the next observed improvement. Untested generations do not contribute. The primary endpoint remains final accuracy.
+![Population results with seed dispersion and final paired differences](../site/population.svg)
 
-For a local snapshot of all completed pairs, run `node scripts/population_charts.cjs` from the project root with the private run summary present. Open `reports/population-accuracy.html` offline. This viewer only reads the summary and never calls the model.
+| Seed | Fixed final | Fixed peak | RSI final | RSI peak | RSI − Fixed at 20 |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 1000 | 25/48 | 25/48 | 35/48 | 35/48 | +10 |
+| 2000 | 36/48 | 36/48 | 35/48 | 39/48 | -1 |
+| 3000 | 26/48 | 31/48 | 31/48 | 39/48 | +5 |
+| 4000 | 31/48 | 31/48 | 35/48 | 35/48 | +4 |
+| 5000 | 22/48 | 29/48 | 29/48 | 29/48 | +7 |
+| 6000 | 28/48 | 28/48 | 28/48 | 28/48 | 0 |
+| 7000 | 34/48 | 34/48 | 37/48 | 37/48 | +3 |
+| 8000 | 29/48 | 30/48 | 35/48 | 35/48 | +6 |
+| 9000 | 32/48 | 37/48 | 28/48 | 29/48 | -4 |
+| 10000 | 37/48 | 37/48 | 36/48 | 36/48 | -1 |
+
+The exact two-sided sign test omits the tie. With six wins in nine non-tied pairs, *p* = 0.5078125. The observed mean difference is descriptive. This experiment does not establish superiority or equivalence. Shading indicates one sample standard deviation across seeds, not a confidence interval.
+
+| Generation | Fixed mean | RSI mean | Fixed best-so-far | RSI best-so-far |
+| ---: | ---: | ---: | ---: | ---: |
+| 0 | 52.29% | 52.29% | 52.29% | 52.29% |
+| 5 | 58.54% | 58.96% | 59.58% | 62.08% |
+| 10 | 63.75% | 60.00% | 65.42% | 65.21% |
+| 15 | 63.13% | 62.08% | 65.83% | 67.71% |
+| 20 | 62.50% | 68.54% | 66.25% | 71.25% |
+
+For each seed, best-so-far is the running maximum of the measured scores starting at generation zero. We average those maxima across seeds. The last value equals mean peak accuracy. No test scores were used for selection.
+
+[Interactive curves](https://gh0stwheel-labs.github.io/afterhours/#rsi) · [Counts and statistics](results/population.json) · [Full protocol](population.md)
 
 The population experiment runs locally. Each generation randomly pairs ten candidates into five tournaments. The winner by training accuracy survives and proposes a child. Some proposals combine rules from both parents. Only RSI may mutate and inherit the editor. Twelve cases provide error feedback. Eight separate validation cases rank the best policy so far, with training accuracy breaking ties. Exact ties preserve the incumbent.
 
 After selection, we score the saved policies at generations 0, 5, 10, 15 and 20. The same 48 private cases were used for previous controls, so this measures performance on a familiar benchmark. The earlier studies below used the eight validation cases for testing instead.
 
-| Seed 1000 | Local model calls | Total tokens | Included editor rewrites (tokens) |
+| All ten seeds | Local model calls | Total tokens | Included editor rewrites (tokens) |
 | --- | ---: | ---: | ---: |
-| Shared initialization | 209 | 31,333 | 0 |
-| Fixed | 2,300 | 350,693 | 0 |
-| RSI | 2,390 | 376,578 | 13,661 |
+| Shared initialization | 2,090 | 308,154 | 0 |
+| Fixed | 23,360 | 3,502,966 | 0 |
+| RSI | 23,580 | 3,838,939 | 128,596 |
 
 The arms have equal call and token ceilings per paired cycle. Totals include evaluation. Shared initialization is counted once. The public data contains aggregate counts only.
 
-## Reproduce locally
+Total usage was 49,030 local calls and 7,650,059 tokens. RSI consumed 9.59% more tokens than Fixed after shared initialization. Meta tokens count explicit editor rewrites only. All inference ran locally.
+
+Run `python3 -m breeder.population_plot` to render the public counts. With the private inputs and full traces present, `python3 -m breeder.population_report` replays selection and scoring offline, checks request fingerprints and usage, then exports aggregate data. Keep the private inputs and raw traces local.
+
+## Reproduce the earlier pilot locally
 
 Use Python 3.12 with the standard library. From the repository root, set QWEN_SERVER and QWEN_WEIGHTS in a local .env as in [the model setup](../docs/qwen.md). Keep the existing cycle limits. The pilot reads just those paths and five integer limits. It starts a private single-slot loopback llama.cpp server on port 18439 and shuts it down after the run. No provider credentials, database or telemetry needed.
 

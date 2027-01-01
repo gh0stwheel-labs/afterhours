@@ -104,3 +104,16 @@ td,th{text-align:left;border-bottom:1px solid var(--line);padding:8px 0}
   .accuracy .switch button{font-size:13px;padding:8px}
 }
 .line.rsi path{stroke-dasharray:8 4}
+.band{position:absolute;inset:0;width:100%;height:100%;fill:currentColor;opacity:.13}
+.seed{font-size:14px;color:var(--muted);white-space:nowrap}
+.seed select{border:1px solid var(--line);padding:8px;border-radius:6px;font:inherit;font-weight:750;color:var(--ink);background:white;margin-left:6px}
+.pairs td:last-child,.pairs th:last-child{text-align:right;width:50%;font-weight:750}
+.delta{display:inline-block;position:relative;width:calc(100% - 54px);height:12px;background:linear-gradient(to right,transparent calc(50% - 1px),var(--line) 50%,transparent calc(50% + 1px));float:left;margin-top:6px}
+.delta i{position:absolute;height:100%;background:currentColor;border-radius:2px}
+@media(max-width:480px){
+  .summary td b{font-size:14px}
+  .summary thead{font-size:11px}
+  .summary td{padding-right:6px}
+  .summary th:last-child{padding-right:0}
+  .pairs td:last-child,.pairs th:last-child{width:39%}
+}
